@@ -1,0 +1,39 @@
+---
+import '../styles/global.css'
+---
+
+<div class="social-networks">
+	<ul>
+		<li><a href="" target="_blank"><i class="fab fa-instagram"></i></a></li>
+		<li><a href="" target="_blank"><i class="fab fa-facebook"></i></a></li>
+		<li><a href="" target="_blank"><i class="fa-solid fa-burger"></i></a></li>
+	</ul>
+</div>
+
+<style>
+	ul {
+		display: flex;
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		gap: 20px;
+	}
+
+	li {
+		padding: 7px;
+		border-radius: 45%;
+		background-color: var(--text-color);
+		cursor: pointer;
+		transition: 0.3s;
+		box-shadow: 2px 2px 5px 0px rgba(0,0,0,0.3);
+	}
+
+	a {
+		color: var(--bg-color-btns);
+	}
+
+	li:hover{
+		transform: translateY(-10px);
+	}
+
+</style>

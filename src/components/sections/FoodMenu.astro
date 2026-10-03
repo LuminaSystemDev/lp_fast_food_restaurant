@@ -1,0 +1,65 @@
+---
+import FoodCard from '../FoodCard.astro';
+import data from '../../data/food-collection.json';
+
+import type { foodData } from '../../types/food';
+
+const {alimentos} = data as foodData;
+
+---
+<section class="menu-section">
+	<h2>--- Nuestro Menu ---</h2>
+	<div class="menu-container">
+		<div class="menu-grid">
+			{alimentos.map((item) => (
+				<FoodCard
+				nombre={item.nombre}
+				precio={item.precio}
+				descripcion={item.descripcion}
+				imagen={item.imagen} 
+				/>
+			))}
+		</div>
+	</div>
+	
+</section>
+
+<style>
+	* {
+		box-sizing: border-box;
+	}
+
+	h2{
+		font-family: var(--font-header);
+		color: var(--secundary-text-color);
+		text-shadow: 5px 5px 10px rgba(160, 160, 160, 0.9);
+		font-size: 45px;
+	}
+
+	.menu-section {
+		padding: 1rem 5%;
+		background-color: var(--bg-color);
+		text-align: center;
+	}
+
+	.menu-container {
+		display: flex;
+		justify-content: center;
+	}
+
+	.menu-grid {
+		display: grid;
+		width: 1600px;
+		grid-template-columns: repeat(3, minmax(200px, 1fr));
+		margin-bottom: 50px;
+		gap: 25px;
+	}
+
+	@media (max-width: 900px) {
+		.menu-grid {
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		}
+		
+	}
+
+</style>

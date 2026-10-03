@@ -1,0 +1,78 @@
+---
+import {Image} from 'astro:assets';
+import background from '../../assets/Background.png';
+import SocialNetworks from '../SocialNetworks.astro';
+---
+
+<section class="hero">
+	<Image src={background} alt="Hero Image" loading="eager" fetchpriority="high" class="hero-bg-image"/>
+	<div class="hero-content">
+		<div class="hero-text">
+			<h1>Big-Burgers</h1>
+			<p>Sacia tu antojo con lo mejor del sabor urbano. Hamburguesas brutales, pizzas 
+				crujientes y las salchipapas más completas. Cocinamos para los que no se
+				conforman con poco.!!
+			</p>
+			<SocialNetworks />
+		</div>
+	</div>
+</section>
+
+<style>
+	* {
+		box-sizing: border-box;
+	}
+
+	.hero {
+		height: 100vh;
+		width: 100%;
+		position: relative;
+		overflow: hidden;
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+	}
+
+	.hero-bg-image {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		z-index: -1;
+	}
+
+	.hero-content {
+		position: relative;
+		z-index: 1;
+		margin: 20px;
+		padding: 20px;
+		font-size: 24px;
+		color: var(--text-color);
+		max-width: 670px;
+	}
+
+	.hero-text {
+		padding: 10px;
+	}
+
+	h1 {
+		font-family: var(--font-header);
+		font-weight: bold;
+		color: var(--text-color);
+		line-height: 0.9;
+	}
+
+	p{
+		font-family: var(--font-body);
+		font-weight: bold;
+		font-size: 22px;
+		color: var(--text-color);
+	}
+
+	h1, p {
+		text-shadow: 5px 5px 10px rgba(0, 0, 0, 0.9);
+	}
+
+</style>

@@ -1,0 +1,18 @@
+
+:root {
+    /*Fuentes Principales*/
+    --font-header: 'Bebas Neue', sans-serif;
+    --font-body: 'Montserrat Variable', sans-serif;
+
+    /*Color de fondo*/
+    --bg-color: rgba(235, 235, 235, 0.87);
+
+    /*Colores de textos*/
+    --text-color: white;
+    --secundary-text-color: rgba(255, 72, 0, 0.932);
+
+    /*Colores de botones*/
+    --bg-color-btns: rgba(255, 119, 40, 0.932);
+
+    ---bg-color-cards: rgb(255, 255, 255);
+}

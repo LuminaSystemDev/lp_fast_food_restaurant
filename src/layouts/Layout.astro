@@ -1,3 +1,9 @@
+---
+import '@fontsource/bebas-neue';
+import '@fontsource-variable/montserrat';
+import '../styles/global.css';
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -6,18 +12,37 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<script src="https://kit.fontawesome.com/cf4eabeb13.js" crossorigin="anonymous"></script>
+		<title>Big Burguer</title>
+		<meta name="description" content="¡Las mejores hamburguesas de Monagas están en Big Burguer! 
+										Disfruta de carne a la parrilla, ingredientes frescos y combos increíbles. 
+										Pide online aquí con delivery rápido" />
+		<meta name="robots" content="index, follow">
 	</head>
 	<body>
 		<slot />
 	</body>
 </html>
 
-<style>
+<style is:global>
 	html,
 	body {
 		margin: 0;
 		width: 100%;
 		height: 100%;
 	}
+
+  h1, h2, h3 {
+    letter-spacing: 2px; /* Las fuentes condensadas con un poco de espacio */
+    text-transform: uppercase; /* Bebas Neue en mayúscula */
+  }
+
+  p {
+    font-weight: 400; /* Peso normal para lectura */
+    line-height: 1.6;
+  }
+
+  .highlight {
+    font-weight: 700; /* bold para resaltar*/
+  }
 </style>

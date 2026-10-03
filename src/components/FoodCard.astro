@@ -1,0 +1,86 @@
+---
+
+interface Props {
+    nombre: string;
+    precio: number | string;
+    descripcion: string;
+    imagen: string;
+}
+
+const {nombre, precio, descripcion, imagen} = Astro.props;
+
+---
+
+<article class="food-card">
+    <div class="image-container">
+        <img src={imagen} alt={nombre} />
+    </div>
+    <div class="content">
+        <div class="header">
+            <h3>{nombre}</h3>
+            <span class="precio">{precio}</span>
+        </div>
+        <p class="description">{descripcion}</p>
+    </div>
+</article>
+
+<style>
+  .food-card {
+    background: var(--bg-color-cards);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .food-card:hover {
+    transform: translateY(-10px);
+  }
+
+  .image-container img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .content {
+    text-align: left;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .header h3, span {
+    margin: 0;
+    font-family: var(--font-header);
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--secundary-text-color);
+  }
+
+  .precio {
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+
+  p {
+    color: var(--secundary-text-color);
+    font-family: var(--font-body);
+    font-weight: bold;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+</style>
