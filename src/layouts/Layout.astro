@@ -2,47 +2,35 @@
 import '@fontsource/bebas-neue';
 import '@fontsource-variable/montserrat';
 import '../styles/global.css';
+import Header from '../components/Header.astro';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<script src="https://kit.fontawesome.com/cf4eabeb13.js" crossorigin="anonymous"></script>
 		<title>Big Burguer</title>
 		<meta name="description" content="¡Las mejores hamburguesas de Monagas están en Big Burguer! 
 										Disfruta de carne a la parrilla, ingredientes frescos y combos increíbles. 
 										Pide online aquí con delivery rápido" />
 		<meta name="robots" content="index, follow">
+		<meta name="theme-color" content="#ff4800" />
+		<link rel="canonical" href={Astro.url} />
 	</head>
-	<body>
-		<slot />
-	</body>
+<body class="font-body bg-[var(--bg-color)] text-white antialiased">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-orange-500 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg">
+        Saltar al contenido principal
+    </a>
+    <Header />
+    <main id="main-content">
+        <slot />
+    </main>
+    <footer>
+        <slot name="footer" />
+    </footer>
+</body>
 </html>
-
-<style is:global>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-
-  h1, h2, h3 {
-    letter-spacing: 2px; /* Las fuentes condensadas con un poco de espacio */
-    text-transform: uppercase; /* Bebas Neue en mayúscula */
-  }
-
-  p {
-    font-weight: 400; /* Peso normal para lectura */
-    line-height: 1.6;
-  }
-
-  .highlight {
-    font-weight: 700; /* bold para resaltar*/
-  }
-</style>

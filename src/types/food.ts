@@ -4,6 +4,7 @@ export interface Alimento{
     precio: number | string;
     descripcion: string;
     imagen: string;
+    etiquetas?: string[];
 }
 
 export interface foodData {
