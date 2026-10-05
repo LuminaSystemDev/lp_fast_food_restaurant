@@ -1,52 +1,48 @@
 {
-    "alimentos": [
-        {
-            "nombre": "Hamburguesa Eclipse de Umam",
-            "categoria" : "Hamburguesas",
-            "precio": "10$",
-            "descripcion": "Una experiencia astronómica para el paladar. Carne de res madurada durante 21 días, coronada con una costra de granos de café molidos, queso Gruyère fundido y una mermelada de cebolla negra al oporto. Todo resguardado en un pan brioche con destellos.",
-            "imagen": "/src/assets/menu-images/Burguer-01.jpg",
-            "etiquetas": ["🔥 Más vendido"]
-        },
-        {
-            "nombre": "Hamburguesa Huerta Rebelde",
-            "categoria" : "Hamburguesas",
-            "precio": "13$",
-            "descripcion": "Medallón artesanal de garbanzo y quinoa crujiente, cubierta con láminas de aguacate tatemado, emulsión de chipotle y miel, y un nido de brotes de alfalfa frescos. Un choque vibrante entre lo picante y lo refrescante.",
-            "imagen": "/src/assets/menu-images/Burguer-03.jpg",
-            "etiquetas": ["🌱 Vegano"]
-        },
-        {
-            "nombre": "Perro al estilo Tokio",
-            "categoria" : "Perros",
-            "precio": "7$",
-            "descripcion": "Un viaje directo al sabor nipon. Salchicha de cerdo premium bañada en salsa teriyaki espesa, mayonesa de kewpie, virutas de alga nori y una lluvia de cebollín picado. Se sirve en un pan al vapor que se deshace en la boca",
-            "imagen": "/src/assets/menu-images/Hot-dog-01.jpg",
-            "etiquetas": []
-        },
-        {
-            "nombre": "Perro Vikingo Ahumado",
-            "categoria" : "Perros",
-            "precio": "9$",
-            "descripcion": "Rudo y reconfortante. Salchicha ahumada envuelta en tocino crujiente, cubierta con una generosa capa de chucrut artesanal, mostaza de Dijon antigua y lluvia de cebolla frita para ese crunch que conquista cualquier batalla.",
-            "imagen": "/src/assets/menu-images/Hot-dog-02.jpg",
-            "etiquetas": []
-        },
-        {
-            "nombre": "Pizza Jardín de Baco",
-            "categoria" : "Pizzas",
-            "precio": "8$",
-            "descripcion": "Sofisticación sobre masa madre. Base de crema de queso de cabra, uvas tintas rostizadas al romero, lascas de jamón serrano y un hilo de reducción de vino tinto. Una pizza que se siente como un brindis en la Toscana.",
-            "imagen": "/src/assets/menu-images/Pizza-01.jpg",
-            "etiquetas": []
-        },
-        {
-            "nombre": "Pizza Volcán de Sicilia",
-            "categoria" : "Pizzas",
-            "precio": "10$",
-            "descripcion": "Solo para valientes. Salsa de tomates San Marzano picantes, mozzarella di bufala, pepperoni artesanal de corte grueso y un toque final de hot honey (miel infusionada con chiles). La explosión de sabor que tu paladar estaba esperando.",
-            "imagen": "/src/assets/menu-images/Pizza-02.jpg",
-            "etiquetas": ["🌶️ Picante"]
-        }
-    ]
+  "alimentos": [
+    {
+      "nombre": "Hamburguesa Huerta Rebelde",
+      "categoria": "Hamburguesas",
+      "precio": "13$",
+      "descripcion": "Medallón artesanal de garbanzo y quinoa crujiente, cubierta con láminas de aguacate tatemado, emulsión de chipotle y miel, y un nido de brotes de alfalfa frescos. Un choque vibrante entre lo picante y lo refrescante.",
+      "imagen": "/menu-images/Burguer-03.jpg",
+      "etiquetas": [
+        "🌱 Vegano"
+      ]
+    },
+    {
+      "nombre": "Perro al estilo Tokio",
+      "categoria": "Perros",
+      "precio": "7$",
+      "descripcion": "Un viaje directo al sabor nipon. Salchicha de cerdo premium bañada en salsa teriyaki espesa, mayonesa de kewpie, virutas de alga nori y una lluvia de cebollín picado. Se sirve en un pan al vapor que se deshace en la boca",
+      "imagen": "/menu-images/Hot-dog-01.jpg",
+      "etiquetas": []
+    },
+    {
+      "nombre": "Perro Vikingo Ahumado",
+      "categoria": "Perros",
+      "precio": "9$",
+      "descripcion": "Rudo y reconfortante. Salchicha ahumada envuelta en tocino crujiente, cubierta con una generosa capa de chucrut artesanal, mostaza de Dijon antigua y lluvia de cebolla frita para ese crunch que conquista cualquier batalla.",
+      "imagen": "/menu-images/Hot-dog-02.jpg",
+      "etiquetas": []
+    },
+    {
+      "nombre": "Pizza Jardín de Baco",
+      "categoria": "Pizzas",
+      "precio": "8$",
+      "descripcion": "Sofisticación sobre masa madre. Base de crema de queso de cabra, uvas tintas rostizadas al romero, lascas de jamón serrano y un hilo de reducción de vino tinto. Una pizza que se siente como un brindis en la Toscana.",
+      "imagen": "/menu-images/Pizza-01.jpg",
+      "etiquetas": []
+    },
+    {
+      "nombre": "Pizza Volcán de Sicilia",
+      "categoria": "Pizzas",
+      "precio": "10$",
+      "descripcion": "Solo para valientes. Salsa de tomates San Marzano picantes, mozzarella di bufala, pepperoni artesanal de corte grueso y un toque final de hot honey (miel infusionada con chiles). La explosión de sabor que tu paladar estaba esperando.",
+      "imagen": "/menu-images/Pizza-02.jpg",
+      "etiquetas": [
+        "🌶️ Picante"
+      ]
+    }
+  ]
 }

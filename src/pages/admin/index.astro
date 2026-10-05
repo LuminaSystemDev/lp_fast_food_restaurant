@@ -1,0 +1,34 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import LoginForm from '../../components/admin/LoginForm.astro';
+import AdminDashboard from '../../components/admin/AdminDashboard.astro';
+import categoriesData from '../../data/collection-of-menu-categories.json';
+import labelsData from '../../data/collections-of-menu-labels.json';
+import foodsData from '../../data/food-collection.json';
+
+const authCookie = Astro.cookies.get('admin_auth');
+const isAuthenticated = authCookie?.value === 'authenticated';
+
+const images = [
+  'Burguer-01.jpg',
+  'Burguer-02.jpg',
+  'Burguer-03.jpg',
+  'Hot-dog-01.jpg',
+  'Hot-dog-02.jpg',
+  'Pizza-01.jpg',
+  'Pizza-02.jpg'
+];
+---
+
+<AdminLayout>
+  {isAuthenticated ? (
+    <AdminDashboard
+      categories={categoriesData.menuCategories}
+      labels={labelsData.menuLabels}
+      foods={foodsData.alimentos}
+      images={images}
+    />
+  ) : (
+    <LoginForm />
+  )}
+</AdminLayout>

@@ -1,0 +1,568 @@
+---
+interface Props {
+  categories: Array<{ id: number; name: string }>;
+  labels: Array<{ id: number; label: string }>;
+  foods: Array<{
+    nombre: string;
+    categoria: string;
+    precio: string;
+    descripcion: string;
+    imagen: string;
+    etiquetas: string[];
+  }>;
+  images: string[];
+}
+
+const { categories, labels, foods, images } = Astro.props;
+---
+
+<div class="min-h-screen bg-[var(--bg-color)]">
+  <header class="bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <h1 class="font-header text-3xl font-bold text-[var(--secundary-text-color)]">
+          Big Burguer Admin
+        </h1>
+      </div>
+      <button
+        id="logout-btn"
+        class="px-4 py-2 rounded-lg bg-red-500 text-white font-bold text-sm uppercase tracking-wider shadow-sm hover:bg-red-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2"
+      >
+        Cerrar Sesión
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="bg-[var(--bg-color-cards)] rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+      <div class="border-b border-gray-200">
+        <nav class="flex -mb-px" id="tabs">
+          <button
+            data-tab="categories"
+            class="tab-btn active flex-1 py-4 px-6 text-center border-b-2 border-[var(--bg-color-btns)] text-[var(--secundary-text-color)] font-bold uppercase tracking-wider text-sm hover:text-[var(--secundary-text-color)] transition-colors"
+          >
+            Categorías
+          </button>
+          <button
+            data-tab="labels"
+            class="tab-btn flex-1 py-4 px-6 text-center border-b-2 border-transparent text-gray-500 font-bold uppercase tracking-wider text-sm hover:text-gray-700 transition-colors"
+          >
+            Etiquetas
+          </button>
+          <button
+            data-tab="foods"
+            class="tab-btn flex-1 py-4 px-6 text-center border-b-2 border-transparent text-gray-500 font-bold uppercase tracking-wider text-sm hover:text-gray-700 transition-colors"
+          >
+            Comidas
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h2 id="tab-title" class="font-header text-2xl font-bold text-gray-900">
+            Categorías
+          </h2>
+          <button
+            id="add-btn"
+            class="px-5 py-2.5 rounded-xl bg-[var(--bg-color-btns)] text-white font-bold text-sm uppercase tracking-wider shadow-md hover:brightness-110 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] focus:ring-offset-2 flex items-center gap-2"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Agregar
+          </button>
+        </div>
+
+        <div id="tab-content">
+          <div id="categories-tab" class="tab-panel">
+            <div id="categories-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="categories-empty" class="hidden text-center py-12">
+              <p class="text-gray-500 text-lg">No hay categorías creadas.</p>
+            </div>
+          </div>
+
+          <div id="labels-tab" class="tab-panel hidden">
+            <div id="labels-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="labels-empty" class="hidden text-center py-12">
+              <p class="text-gray-500 text-lg">No hay etiquetas creadas.</p>
+            </div>
+          </div>
+
+          <div id="foods-tab" class="tab-panel hidden">
+            <div id="foods-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="foods-empty" class="hidden text-center py-12">
+              <p class="text-gray-500 text-lg">No hay comidas creadas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="modal-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div id="modal-content" class="bg-[var(--bg-color-cards)] rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto border border-gray-100"></div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+</div>
+
+<script>
+  const initialData = {
+    categories: {categories: categories},
+    labels: {labels: labels},
+    foods: {foods: foods},
+    images: images
+  };
+</script>
+
+<script>
+  let currentTab = 'categories';
+  let editingId: number | null = null;
+  let editingName: string | null = null;
+  let deleteTarget: { type: string; id?: number; name?: string } | null = null;
+
+  const tabTitles: Record<string, string> = {
+    categories: 'Categorías',
+    labels: 'Etiquetas',
+    foods: 'Comidas'
+  };
+
+  function showToast(message: string, type: 'success' | 'error' = 'success') {
+    const container = document.getElementById('toast-container')!;
+    const toast = document.createElement('div');
+    const bgColor = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+    toast.className = `${bgColor} text-white px-6 py-3 rounded-xl shadow-lg font-medium text-sm transform transition-all duration-300 translate-y-2 opacity-0`;
+    toast.textContent = message;
+    container.appendChild(toast);
+    requestAnimationFrame(() => {
+      toast.classList.remove('translate-y-2', 'opacity-0');
+    });
+    setTimeout(() => {
+      toast.classList.add('translate-y-2', 'opacity-0');
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
+  }
+
+  function switchTab(tab: string) {
+    currentTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      const isActive = (btn as HTMLElement).dataset.tab === tab;
+      btn.classList.toggle('border-[var(--bg-color-btns)]', isActive);
+      btn.classList.toggle('text-[var(--secundary-text-color)]', isActive);
+      btn.classList.toggle('border-transparent', !isActive);
+      btn.classList.toggle('text-gray-500', !isActive);
+    });
+    document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+    document.getElementById(`${tab}-tab`)?.classList.remove('hidden');
+    document.getElementById('tab-title')!.textContent = tabTitles[tab];
+  }
+
+  function renderCategories() {
+    const list = document.getElementById('categories-list')!;
+    const empty = document.getElementById('categories-empty')!;
+    const data = initialData.categories.categories;
+    list.innerHTML = '';
+    if (data.length === 0) {
+      empty.classList.remove('hidden');
+      return;
+    }
+    empty.classList.add('hidden');
+    data.forEach(cat => {
+      const card = document.createElement('div');
+      card.className = 'bg-gray-50 rounded-xl p-4 border border-gray-100 flex items-center justify-between hover:shadow-md transition-shadow duration-200';
+      card.innerHTML = `
+        <span class="font-bold text-gray-900">${cat.name}</span>
+        <div class="flex gap-2">
+          <button data-action="edit-category" data-id="${cat.id}" class="p-2 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+          </button>
+          <button data-action="delete-category" data-id="${cat.id}" class="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+          </button>
+        </div>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  function renderLabels() {
+    const list = document.getElementById('labels-list')!;
+    const empty = document.getElementById('labels-empty')!;
+    const data = initialData.labels.labels;
+    list.innerHTML = '';
+    if (data.length === 0) {
+      empty.classList.remove('hidden');
+      return;
+    }
+    empty.classList.add('hidden');
+    data.forEach(lbl => {
+      const card = document.createElement('div');
+      card.className = 'bg-gray-50 rounded-xl p-4 border border-gray-100 flex items-center justify-between hover:shadow-md transition-shadow duration-200';
+      card.innerHTML = `
+        <span class="font-bold text-gray-900">${lbl.label}</span>
+        <div class="flex gap-2">
+          <button data-action="edit-label" data-id="${lbl.id}" class="p-2 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+          </button>
+          <button data-action="delete-label" data-id="${lbl.id}" class="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+          </button>
+        </div>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  function renderFoods() {
+    const list = document.getElementById('foods-list')!;
+    const empty = document.getElementById('foods-empty')!;
+    const data = initialData.foods.foods;
+    list.innerHTML = '';
+    if (data.length === 0) {
+      empty.classList.remove('hidden');
+      return;
+    }
+    empty.classList.add('hidden');
+    data.forEach(food => {
+      const card = document.createElement('div');
+      card.className = 'bg-[var(--bg-color-cards)] rounded-2xl shadow-md border border-gray-100 overflow-hidden hover:shadow-xl transition-shadow duration-300';
+      card.innerHTML = `
+        <div class="relative h-48 overflow-hidden">
+          <img src="${food.imagen}" alt="${food.nombre}" class="w-full h-full object-cover" loading="lazy" />
+          ${food.etiquetas.length > 0 ? `<div class="absolute top-3 right-3 flex flex-col gap-1">${food.etiquetas.map(t => `<span class="inline-flex items-center rounded-full bg-orange-500/90 px-2 py-1 text-xs font-bold uppercase tracking-wider text-white shadow">${t}</span>`).join('')}</div>` : ''}
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-header text-xl font-bold text-gray-900 leading-tight">${food.nombre}</h3>
+            <span class="font-header text-xl font-bold text-[var(--secundary-text-color)] whitespace-nowrap">${food.precio}</span>
+          </div>
+          <p class="text-sm text-gray-600 line-clamp-2">${food.descripcion}</p>
+          <p class="text-xs text-gray-500 uppercase tracking-wider font-bold">${food.categoria}</p>
+          <div class="flex gap-2 mt-2">
+            <button data-action="edit-food" data-nombre="${food.nombre}" class="flex-1 py-2 rounded-lg bg-blue-50 text-blue-600 font-bold text-xs uppercase tracking-wider hover:bg-blue-100 transition-colors">Editar</button>
+            <button data-action="delete-food" data-nombre="${food.nombre}" class="flex-1 py-2 rounded-lg bg-red-50 text-red-600 font-bold text-xs uppercase tracking-wider hover:bg-red-100 transition-colors">Eliminar</button>
+          </div>
+        </div>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  function openModal(html: string) {
+    const overlay = document.getElementById('modal-overlay')!;
+    const content = document.getElementById('modal-content')!;
+    content.innerHTML = html;
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+  }
+
+  function closeModal() {
+    const overlay = document.getElementById('modal-overlay')!;
+    overlay.classList.add('hidden');
+    overlay.classList.remove('flex');
+  }
+
+  function getCategoryForm(category?: { id: number; name: string }) {
+    editingId = category?.id ?? null;
+    const title = category ? 'Editar Categoría' : 'Nueva Categoría';
+    return `
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-header text-2xl font-bold text-gray-900">${title}</h3>
+          <button id="close-modal" class="text-gray-400 hover:text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <form id="category-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+            <input type="text" name="name" value="${category?.name ?? ''}" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900" />
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-[var(--bg-color-btns)] text-white font-bold uppercase tracking-wider shadow-md hover:brightness-110 transition-all">Guardar</button>
+            <button type="button" id="cancel-modal" class="px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold uppercase tracking-wider hover:bg-gray-200 transition-colors">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    `;
+  }
+
+  function getLabelForm(label?: { id: number; label: string }) {
+    editingId = label?.id ?? null;
+    const title = label ? 'Editar Etiqueta' : 'Nueva Etiqueta';
+    return `
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-header text-2xl font-bold text-gray-900">${title}</h3>
+          <button id="close-modal" class="text-gray-400 hover:text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <form id="label-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Etiqueta</label>
+            <input type="text" name="label" value="${label?.label ?? ''}" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900" />
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-[var(--bg-color-btns)] text-white font-bold uppercase tracking-wider shadow-md hover:brightness-110 transition-all">Guardar</button>
+            <button type="button" id="cancel-modal" class="px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold uppercase tracking-wider hover:bg-gray-200 transition-colors">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    `;
+  }
+
+  function getFoodForm(food?: any) {
+    editingName = food?.nombre ?? null;
+    const title = food ? 'Editar Comida' : 'Nueva Comida';
+    const catOptions = initialData.categories.categories.map(c => `<option value="${c.name}" ${food?.categoria === c.name ? 'selected' : ''}>${c.name}</option>`).join('');
+    const lblOptions = initialData.labels.labels.map(l => `<option value="${l.label}" ${food?.etiquetas?.includes(l.label) ? 'selected' : ''}>${l.label}</option>`).join('');
+    const imgOptions = initialData.images.map(img => `<option value="/menu-images/${img}" ${food?.imagen === `/menu-images/${img}` ? 'selected' : ''}>${img}</option>`).join('');
+    return `
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-header text-2xl font-bold text-gray-900">${title}</h3>
+          <button id="close-modal" class="text-gray-400 hover:text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <form id="food-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+            <input type="text" name="nombre" value="${food?.nombre ?? ''}" required ${food ? 'readonly' : ''} class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900 ${food ? 'bg-gray-100' : ''}" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Categoría</label>
+            <select name="categoria" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900">
+              <option value="">Selecciona una categoría</option>
+              ${catOptions}
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Precio</label>
+            <input type="text" name="precio" value="${food?.precio ?? ''}" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900" placeholder="10$" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
+            <textarea name="descripcion" rows="3" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900">${food?.descripcion ?? ''}</textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Imagen</label>
+            <select name="imagen" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900">
+              <option value="">Selecciona una imagen</option>
+              ${imgOptions}
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Etiquetas</label>
+            <select name="etiquetas" multiple class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900 h-32">
+              ${lblOptions}
+            </select>
+            <p class="text-xs text-gray-500 mt-1">Mantén presionado Ctrl para seleccionar múltiples</p>
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-[var(--bg-color-btns)] text-white font-bold uppercase tracking-wider shadow-md hover:brightness-110 transition-all">Guardar</button>
+            <button type="button" id="cancel-modal" class="px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold uppercase tracking-wider hover:bg-gray-200 transition-colors">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    `;
+  }
+
+  function getDeleteConfirm(type: string, name: string) {
+    return `
+      <div class="p-6">
+        <div class="text-center mb-6">
+          <div class="mx-auto w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.268 16.5c-.77.833.192 2.5 1.732 2.5z" /></svg>
+          </div>
+          <h3 class="font-header text-2xl font-bold text-gray-900 mb-2">Confirmar Eliminación</h3>
+          <p class="text-gray-600">¿Estás seguro de que deseas eliminar <strong>"${name}"</strong>? Esta acción no se puede deshacer.</p>
+        </div>
+        <div class="flex gap-3">
+          <button id="confirm-delete" class="flex-1 py-3 rounded-xl bg-red-500 text-white font-bold uppercase tracking-wider shadow-md hover:bg-red-600 transition-colors">Eliminar</button>
+          <button id="cancel-delete" class="px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold uppercase tracking-wider hover:bg-gray-200 transition-colors">Cancelar</button>
+        </div>
+      </div>
+    `;
+  }
+
+  async function loadData(endpoint: string, key: string) {
+    const res = await fetch(`/api/admin/${endpoint}`);
+    if (res.ok) {
+      const data = await res.json();
+      initialData[endpoint] = data;
+    }
+  }
+
+  async function refreshCurrentTab() {
+    await loadData(currentTab, currentTab);
+    if (currentTab === 'categories') renderCategories();
+    else if (currentTab === 'labels') renderLabels();
+    else if (currentTab === 'foods') renderFoods();
+  }
+
+  document.getElementById('tabs')?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('.tab-btn');
+    if (btn) switchTab((btn as HTMLElement).dataset.tab!);
+  });
+
+  document.getElementById('add-btn')?.addEventListener('click', () => {
+    editingId = null;
+    editingName = null;
+    if (currentTab === 'categories') openModal(getCategoryForm());
+    else if (currentTab === 'labels') openModal(getLabelForm());
+    else if (currentTab === 'foods') openModal(getFoodForm());
+  });
+
+  document.getElementById('modal-overlay')?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).id === 'modal-overlay') closeModal();
+  });
+
+  document.getElementById('modal-content')?.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    if (target.id === 'close-modal' || target.id === 'cancel-modal') closeModal();
+  });
+
+  document.getElementById('categories-list')?.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest('button');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const id = Number(btn.dataset.id);
+    if (action === 'edit-category') {
+      const cat = initialData.categories.categories.find(c => c.id === id);
+      if (cat) openModal(getCategoryForm(cat));
+    } else if (action === 'delete-category') {
+      deleteTarget = { type: 'category', id };
+      openModal(getDeleteConfirm('categoría', initialData.categories.categories.find(c => c.id === id)!.name));
+    }
+  });
+
+  document.getElementById('labels-list')?.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest('button');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const id = Number(btn.dataset.id);
+    if (action === 'edit-label') {
+      const lbl = initialData.labels.labels.find(l => l.id === id);
+      if (lbl) openModal(getLabelForm(lbl));
+    } else if (action === 'delete-label') {
+      deleteTarget = { type: 'label', id };
+      openModal(getDeleteConfirm('etiqueta', initialData.labels.labels.find(l => l.id === id)!.label));
+    }
+  });
+
+  document.getElementById('foods-list')?.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest('button');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const nombre = btn.dataset.nombre;
+    if (action === 'edit-food') {
+      const food = initialData.foods.foods.find(f => f.nombre === nombre);
+      if (food) openModal(getFoodForm(food));
+    } else if (action === 'delete-food') {
+      deleteTarget = { type: 'food', name: nombre! };
+      openModal(getDeleteConfirm('comida', nombre!));
+    }
+  });
+
+  document.getElementById('category-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target as HTMLFormElement);
+    const body = { name: formData.get('name') };
+    const url = editingId ? '/api/admin/categories' : '/api/admin/categories';
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(editingId ? { ...body, id: editingId } : body)
+    });
+    if (res.ok) {
+      showToast(editingId ? 'Categoría actualizada' : 'Categoría creada');
+      closeModal();
+      await refreshCurrentTab();
+    } else {
+      showToast('Error al guardar', 'error');
+    }
+  });
+
+  document.getElementById('label-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target as HTMLFormElement);
+    const body = { label: formData.get('label') };
+    const res = await fetch('/api/admin/labels', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(editingId ? { ...body, id: editingId } : body)
+    });
+    if (res.ok) {
+      showToast(editingId ? 'Etiqueta actualizada' : 'Etiqueta creada');
+      closeModal();
+      await refreshCurrentTab();
+    } else {
+      showToast('Error al guardar', 'error');
+    }
+  });
+
+  document.getElementById('food-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target as HTMLFormElement);
+    const etiquetas = formData.getAll('etiquetas');
+    const body = {
+      nombre: formData.get('nombre'),
+      categoria: formData.get('categoria'),
+      precio: formData.get('precio'),
+      descripcion: formData.get('descripcion'),
+      imagen: formData.get('imagen'),
+      etiquetas
+    };
+    const res = await fetch('/api/admin/foods', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(editingName ? { ...body, nombre: editingName } : body)
+    });
+    if (res.ok) {
+      showToast(editingName ? 'Comida actualizada' : 'Comida creada');
+      closeModal();
+      await refreshCurrentTab();
+    } else {
+      const data = await res.json();
+      showToast(data.error || 'Error al guardar', 'error');
+    }
+  });
+
+  document.getElementById('modal-overlay')?.addEventListener('click', async (e) => {
+    if ((e.target as HTMLElement).id !== 'confirm-delete') return;
+    if (!deleteTarget) return;
+    const endpointMap: Record<string, string> = { category: 'categories', label: 'labels', food: 'foods' };
+    const idMap: Record<string, string | number> = {
+      category: deleteTarget.id!,
+      label: deleteTarget.id!,
+      food: deleteTarget.name!
+    };
+    const body: any = {};
+    if (deleteTarget.type === 'food') body.nombre = deleteTarget.name;
+    else body.id = deleteTarget.id;
+
+    const res = await fetch(`/api/admin/${endpointMap[deleteTarget.type]}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (res.ok) {
+      showToast('Eliminado correctamente');
+      closeModal();
+      await refreshCurrentTab();
+    } else {
+      showToast('Error al eliminar', 'error');
+    }
+    deleteTarget = null;
+  });
+
+  document.getElementById('logout-btn')?.addEventListener('click', async () => {
+    await fetch('/api/admin/logout', { method: 'POST' });
+    window.location.href = '/admin';
+  });
+
+  renderCategories();
+</script>

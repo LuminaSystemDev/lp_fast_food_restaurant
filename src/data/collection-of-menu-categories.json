@@ -1,16 +1,16 @@
 {
-    "menuCategories": [
-        {
-            "id": 1,
-            "name": "Hamburguesas"
-        },
-        {
-            "id": 2,
-            "name": "Perros"
-        },
-        {
-            "id": 3,
-            "name": "Pizzas"
-        }
-    ]
+  "menuCategories": [
+    {
+      "id": 1,
+      "name": "Hamburguesas"
+    },
+    {
+      "id": 2,
+      "name": "Perros"
+    },
+    {
+      "id": 3,
+      "name": "Pizzas"
+    }
+  ]
 }
