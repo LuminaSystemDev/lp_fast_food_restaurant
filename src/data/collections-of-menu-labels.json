@@ -1,0 +1,16 @@
+{
+    "menuLabels": [
+        {
+            "id": 1,
+            "label": "🔥 Más vendido"
+        },
+        {
+            "id": 2,
+            "label": "🌱 Vegano"
+        },
+        {
+            "id": 3,
+            "label": "🌶️ Picante"
+        }
+    ]
+}
