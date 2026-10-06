@@ -396,16 +396,17 @@ const { categories, labels, foods, images } = Astro.props;
     `;
   }
 
-  async function loadData(endpoint: string, key: string) {
+  async function loadData(endpoint: string) {
     const res = await fetch(`/api/admin/${endpoint}`);
     if (res.ok) {
       const data = await res.json();
-      initialData[endpoint] = data;
+      const key = Object.keys(data)[0];
+      initialData[endpoint] = { [endpoint]: data[key] };
     }
   }
 
   async function refreshCurrentTab() {
-    await loadData(currentTab, currentTab);
+    await loadData(currentTab);
     if (currentTab === 'categories') renderCategories();
     else if (currentTab === 'labels') renderLabels();
     else if (currentTab === 'foods') renderFoods();
@@ -476,67 +477,65 @@ const { categories, labels, foods, images } = Astro.props;
     }
   });
 
-  document.getElementById('category-form')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const formData = new FormData(e.target as HTMLFormElement);
-    const body = { name: formData.get('name') };
-    const url = editingId ? '/api/admin/categories' : '/api/admin/categories';
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(editingId ? { ...body, id: editingId } : body)
-    });
-    if (res.ok) {
-      showToast(editingId ? 'Categoría actualizada' : 'Categoría creada');
-      closeModal();
-      await refreshCurrentTab();
-    } else {
-      showToast('Error al guardar', 'error');
-    }
-  });
-
-  document.getElementById('label-form')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const formData = new FormData(e.target as HTMLFormElement);
-    const body = { label: formData.get('label') };
-    const res = await fetch('/api/admin/labels', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(editingId ? { ...body, id: editingId } : body)
-    });
-    if (res.ok) {
-      showToast(editingId ? 'Etiqueta actualizada' : 'Etiqueta creada');
-      closeModal();
-      await refreshCurrentTab();
-    } else {
-      showToast('Error al guardar', 'error');
-    }
-  });
-
-  document.getElementById('food-form')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const formData = new FormData(e.target as HTMLFormElement);
-    const etiquetas = formData.getAll('etiquetas');
-    const body = {
-      nombre: formData.get('nombre'),
-      categoria: formData.get('categoria'),
-      precio: formData.get('precio'),
-      descripcion: formData.get('descripcion'),
-      imagen: formData.get('imagen'),
-      etiquetas
-    };
-    const res = await fetch('/api/admin/foods', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(editingName ? { ...body, nombre: editingName } : body)
-    });
-    if (res.ok) {
-      showToast(editingName ? 'Comida actualizada' : 'Comida creada');
-      closeModal();
-      await refreshCurrentTab();
-    } else {
-      const data = await res.json();
-      showToast(data.error || 'Error al guardar', 'error');
+  document.getElementById('modal-content')?.addEventListener('submit', async (e) => {
+    const target = e.target as HTMLElement;
+    if (target.id === 'category-form') {
+      e.preventDefault();
+      const formData = new FormData(target);
+      const body = { name: formData.get('name') };
+      const res = await fetch('/api/admin/categories', {
+        method: editingId ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editingId ? { ...body, id: editingId } : body)
+      });
+      if (res.ok) {
+        showToast(editingId ? 'Categoría actualizada' : 'Categoría creada');
+        closeModal();
+        await refreshCurrentTab();
+      } else {
+        showToast('Error al guardar', 'error');
+      }
+    } else if (target.id === 'label-form') {
+      e.preventDefault();
+      const formData = new FormData(target);
+      const body = { label: formData.get('label') };
+      const res = await fetch('/api/admin/labels', {
+        method: editingId ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editingId ? { ...body, id: editingId } : body)
+      });
+      if (res.ok) {
+        showToast(editingId ? 'Etiqueta actualizada' : 'Etiqueta creada');
+        closeModal();
+        await refreshCurrentTab();
+      } else {
+        showToast('Error al guardar', 'error');
+      }
+    } else if (target.id === 'food-form') {
+      e.preventDefault();
+      const formData = new FormData(target);
+      const etiquetas = formData.getAll('etiquetas');
+      const body = {
+        nombre: formData.get('nombre'),
+        categoria: formData.get('categoria'),
+        precio: formData.get('precio'),
+        descripcion: formData.get('descripcion'),
+        imagen: formData.get('imagen'),
+        etiquetas
+      };
+      const res = await fetch('/api/admin/foods', {
+        method: editingName ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editingName ? { ...body, nombre: editingName } : body)
+      });
+      if (res.ok) {
+        showToast(editingName ? 'Comida actualizada' : 'Comida creada');
+        closeModal();
+        await refreshCurrentTab();
+      } else {
+        const data = await res.json();
+        showToast(data.error || 'Error al guardar', 'error');
+      }
     }
   });
 
