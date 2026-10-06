@@ -156,6 +156,9 @@ const { categories, labels, foods, images } = Astro.props;
     document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
     document.getElementById(`${tab}-tab`)?.classList.remove('hidden');
     document.getElementById('tab-title')!.textContent = tabTitles[tab];
+    if (tab === 'categories') renderCategories();
+    else if (tab === 'labels') renderLabels();
+    else if (tab === 'foods') renderFoods();
   }
 
   function renderCategories() {
