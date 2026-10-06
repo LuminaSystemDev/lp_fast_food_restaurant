@@ -107,12 +107,12 @@ const { categories, labels, foods, images } = Astro.props;
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
 </div>
 
-<script>
-  const initialData = {
-    categories: {categories: categories},
-    labels: {labels: labels},
-    foods: {foods: foods},
-    images: images
+<script define:vars={{ categories, labels, foods, images }}>
+  window.initialData = {
+    categories: {categories},
+    labels: {labels},
+    foods: {foods},
+    images
   };
 </script>
 
@@ -316,9 +316,9 @@ const { categories, labels, foods, images } = Astro.props;
   function getFoodForm(food?: any) {
     editingName = food?.nombre ?? null;
     const title = food ? 'Editar Comida' : 'Nueva Comida';
-    const catOptions = initialData.categories.categories.map(c => `<option value="${c.name}" ${food?.categoria === c.name ? 'selected' : ''}>${c.name}</option>`).join('');
-    const lblOptions = initialData.labels.labels.map(l => `<option value="${l.label}" ${food?.etiquetas?.includes(l.label) ? 'selected' : ''}>${l.label}</option>`).join('');
-    const imgOptions = initialData.images.map(img => `<option value="/menu-images/${img}" ${food?.imagen === `/menu-images/${img}` ? 'selected' : ''}>${img}</option>`).join('');
+    const catOptions = (initialData.categories?.categories ?? []).map(c => `<option value="${c.name}" ${food?.categoria === c.name ? 'selected' : ''}>${c.name}</option>`).join('');
+    const lblOptions = (initialData.labels?.labels ?? []).map(l => `<option value="${l.label}" ${food?.etiquetas?.includes(l.label) ? 'selected' : ''}>${l.label}</option>`).join('');
+    const imgOptions = (initialData.images ?? []).map(img => `<option value="/menu-images/${img}" ${food?.imagen === `/menu-images/${img}` ? 'selected' : ''}>${img}</option>`).join('');
     return `
       <div class="p-6">
         <div class="flex items-center justify-between mb-6">
@@ -368,6 +368,7 @@ const { categories, labels, foods, images } = Astro.props;
         </form>
       </div>
     `;
+    return html;
   }
 
   function getDeleteConfirm(type: string, name: string) {
@@ -422,7 +423,8 @@ const { categories, labels, foods, images } = Astro.props;
 
   document.getElementById('modal-content')?.addEventListener('click', (e) => {
     const target = e.target as HTMLElement;
-    if (target.id === 'close-modal' || target.id === 'cancel-modal') closeModal();
+    const btn = target.closest('button');
+    if (btn && (btn.id === 'close-modal' || btn.id === 'cancel-modal')) closeModal();
   });
 
   document.getElementById('categories-list')?.addEventListener('click', async (e) => {
