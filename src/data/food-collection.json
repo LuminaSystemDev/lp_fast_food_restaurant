@@ -8,7 +8,8 @@
       "imagen": "https://i.pinimg.com/1200x/c1/7f/d7/c17fd7aa12c040fbe7abdb67ebfcf665.jpg",
       "etiquetas": [
         "🌱 Vegano"
-      ]
+      ],
+      "disponibilidad": "Disponible"
     },
     {
       "nombre": "Perro al estilo Tokio",
@@ -16,7 +17,8 @@
       "precio": "7$",
       "descripcion": "Un viaje directo al sabor nipon. Salchicha de cerdo premium bañada en salsa teriyaki espesa, mayonesa de kewpie, virutas de alga nori y una lluvia de cebollín picado. Se sirve en un pan al vapor que se deshace en la boca",
       "imagen": "https://i.pinimg.com/1200x/65/a0/ae/65a0aedea31ee68c1ef6e77bb6e97cf0.jpg",
-      "etiquetas": []
+      "etiquetas": [],
+      "disponibilidad": "Disponible"
     },
     {
       "nombre": "Perro Vikingo Ahumado",
@@ -24,7 +26,8 @@
       "precio": "9$",
       "descripcion": "Rudo y reconfortante. Salchicha ahumada envuelta en tocino crujiente, cubierta con una generosa capa de chucrut artesanal, mostaza de Dijon antigua y lluvia de cebolla frita para ese crunch que conquista cualquier batalla.",
       "imagen": "https://i.pinimg.com/736x/b9/ed/5a/b9ed5a3ac7b473ac010a90cce0c2de70.jpg",
-      "etiquetas": []
+      "etiquetas": [],
+      "disponibilidad": "Agotado"
     },
     {
       "nombre": "Pizza Jardín de Baco",
@@ -32,7 +35,8 @@
       "precio": "8$",
       "descripcion": "Sofisticación sobre masa madre. Base de crema de queso de cabra, uvas tintas rostizadas al romero, lascas de jamón serrano y un hilo de reducción de vino tinto. Una pizza que se siente como un brindis en la Toscana.",
       "imagen": "https://i.pinimg.com/736x/73/0e/90/730e90f6445772b7aebe7735e51f962e.jpg",
-      "etiquetas": []
+      "etiquetas": [],
+      "disponibilidad": "Disponible"
     },
     {
       "nombre": "Pizza Volcán de Sicilia",
@@ -42,7 +46,8 @@
       "imagen": "https://i.pinimg.com/736x/bf/2e/33/bf2e33e855aa0ee4af4f1771b7249c85.jpg",
       "etiquetas": [
         "🌶️ Picante"
-      ]
+      ],
+      "disponibilidad": "Disponible"
     },
     {
       "nombre": "Coctel vida exotica",
@@ -52,7 +57,8 @@
       "imagen": "https://i.pinimg.com/1200x/84/86/68/8486689433594c147d269e555acb4932.jpg",
       "etiquetas": [
         "Refrescante 🧊"
-      ]
+      ],
+      "disponibilidad": "Disponible"
     },
     {
       "nombre": "Dulce vita",
@@ -62,7 +68,8 @@
       "imagen": "https://i.pinimg.com/736x/c2/33/fb/c233fb7b0a6291e2533b7a01b334f2e9.jpg",
       "etiquetas": [
         "Nuevo 💥"
-      ]
+      ],
+      "disponibilidad": "Disponible"
     }
   ]
 }

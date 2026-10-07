@@ -54,7 +54,7 @@ export const GET: APIRoute = async () => {
 export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
-    const { nombre, categoria, precio, descripcion, imagen, etiquetas } = body;
+    const { nombre, categoria, precio, descripcion, imagen, etiquetas, disponibilidad } = body;
     if (!nombre || !categoria || precio === undefined || !descripcion || !imagen) {
       return new Response(JSON.stringify({ error: 'Todos los campos son requeridos' }), {
         status: 400,
@@ -75,7 +75,8 @@ export const POST: APIRoute = async ({ request }) => {
       precio: String(precio),
       descripcion: String(descripcion),
       imagen: String(imagen),
-      etiquetas: Array.isArray(etiquetas) ? etiquetas : []
+      etiquetas: Array.isArray(etiquetas) ? etiquetas : [],
+      disponibilidad: disponibilidad === 'Agotado' ? 'Agotado' : 'Disponible'
     });
     writeData(data);
     return new Response(JSON.stringify({ [ROOT_KEY]: data }), {
@@ -93,7 +94,7 @@ export const POST: APIRoute = async ({ request }) => {
 export const PUT: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
-    const { nombre, categoria, precio, descripcion, imagen, etiquetas } = body;
+    const { nombre, categoria, precio, descripcion, imagen, etiquetas, disponibilidad } = body;
     if (!nombre || !categoria || precio === undefined || !descripcion || !imagen) {
       return new Response(JSON.stringify({ error: 'Todos los campos son requeridos' }), {
         status: 400,
@@ -114,7 +115,8 @@ export const PUT: APIRoute = async ({ request }) => {
       precio: String(precio),
       descripcion: String(descripcion),
       imagen: String(imagen),
-      etiquetas: Array.isArray(etiquetas) ? etiquetas : []
+      etiquetas: Array.isArray(etiquetas) ? etiquetas : [],
+      disponibilidad: disponibilidad === 'Agotado' ? 'Agotado' : 'Disponible'
     };
     writeData(data);
     return new Response(JSON.stringify({ [ROOT_KEY]: data }), {

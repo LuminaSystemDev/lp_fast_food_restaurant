@@ -5,9 +5,10 @@ interface Props {
     descripcion: string;
     imagen: string;
     etiquetas?: string[];
+    disponibilidad?: "Disponible" | "Agotado";
 }
 
-const { nombre, precio, descripcion, imagen, etiquetas = [] } = Astro.props;
+const { nombre, precio, descripcion, imagen, etiquetas = [], disponibilidad = "Disponible" } = Astro.props;
 ---
 
 <article class="food-card group">
@@ -18,6 +19,11 @@ const { nombre, precio, descripcion, imagen, etiquetas = [] } = Astro.props;
             class="h-64 w-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
             loading="lazy"
         />
+        <div class="absolute top-3 left-3">
+            <span class={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow ${disponibilidad === 'Agotado' ? 'bg-red-500 text-white' : 'bg-green-500 text-white'}`}>
+                {disponibilidad}
+            </span>
+        </div>
         {etiquetas.length > 0 && (
             <div class="absolute top-3 right-3 flex flex-col gap-2">
                 {etiquetas.map((tag) => (

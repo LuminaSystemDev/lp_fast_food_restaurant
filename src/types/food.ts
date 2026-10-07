@@ -5,6 +5,7 @@ export interface Alimento{
     descripcion: string;
     imagen: string;
     etiquetas?: string[];
+    disponibilidad?: "Disponible" | "Agotado";
 }
 
 export interface foodData {
