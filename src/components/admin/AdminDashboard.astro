@@ -18,8 +18,8 @@ interface Props {
     precioOriginal: string;
     precioDescuento: string;
     descuento: string;
+    nuevoPrecio: string;
     imagen: string;
-    etiqueta: string;
   }>;
   images: string[];
 }
@@ -306,14 +306,13 @@ const { categories, labels, foods, promotions, images } = Astro.props;
         <div class="relative h-48 overflow-hidden">
           <img src="${promo.imagen}" alt="${promo.titulo}" class="w-full h-full object-cover" loading="lazy" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" aria-hidden="true"></div>
-          <span class="absolute top-3 left-3 rounded-full bg-orange-500 px-2 py-1 text-xs font-bold uppercase tracking-wider text-white shadow">${promo.etiqueta}</span>
           <span class="absolute top-3 right-3 rounded-full bg-white px-2 py-1 text-xs font-bold uppercase tracking-wider text-orange-600 shadow">-${promo.descuento}</span>
         </div>
         <div class="p-4 flex flex-col gap-2">
           <h3 class="font-header text-xl font-bold text-gray-900 leading-tight">${promo.titulo}</h3>
           <p class="text-sm text-gray-600 line-clamp-2">${promo.descripcion}</p>
           <div class="flex items-baseline gap-2">
-            <span class="font-header text-xl font-bold text-[var(--secundary-text-color)]">${promo.precioDescuento}</span>
+            <span class="font-header text-xl font-bold text-[var(--secundary-text-color)]">${promo.nuevoPrecio}</span>
             <span class="text-sm text-gray-400 line-through">${promo.precioOriginal}</span>
           </div>
           <div class="flex gap-2 mt-2">
@@ -488,16 +487,6 @@ const { categories, labels, foods, promotions, images } = Astro.props;
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">Precio descuento</label>
               <input type="text" name="precioDescuento" value="${promotion?.precioDescuento ?? ''}" required placeholder="10$" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Descuento</label>
-              <input type="text" name="descuento" value="${promotion?.descuento ?? ''}" required placeholder="33%" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Etiqueta</label>
-              <input type="text" name="etiqueta" value="${promotion?.etiqueta ?? ''}" required placeholder="30% OFF" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900" />
             </div>
           </div>
           <div>
@@ -696,9 +685,7 @@ const { categories, labels, foods, promotions, images } = Astro.props;
         descripcion: formData.get('descripcion'),
         precioOriginal: formData.get('precioOriginal'),
         precioDescuento: formData.get('precioDescuento'),
-        descuento: formData.get('descuento'),
-        imagen: formData.get('imagen'),
-        etiqueta: formData.get('etiqueta')
+        imagen: formData.get('imagen')
       };
       const res = await fetch('/api/admin/promotions', {
         method: editingId ? 'PUT' : 'POST',

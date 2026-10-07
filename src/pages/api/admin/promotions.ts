@@ -11,6 +11,25 @@ function getDataPath() {
   return path.join(projectRoot, 'src/data', DATA_FILE);
 }
 
+function parsePrice(value: string): number {
+  return parseFloat(value.replace(/[^0-9.]/g, ''));
+}
+
+function formatPrice(value: number): string {
+  return `${value.toFixed(2)}$`;
+}
+
+function calculatePromotion(originalPrice: string, discountAmount: string): { nuevoPrecio: string; descuento: string } {
+  const original = parsePrice(originalPrice);
+  const discount = parsePrice(discountAmount);
+  const nuevoPrecio = Math.max(0, original - discount);
+  const descuento = original > 0 ? `${Math.round((discount / original) * 100)}%` : '0%';
+  return {
+    nuevoPrecio: formatPrice(nuevoPrecio),
+    descuento
+  };
+}
+
 function readData() {
   const raw = readFileSync(getDataPath(), 'utf-8');
   return JSON.parse(raw)[ROOT_KEY] as Array<{
@@ -20,8 +39,8 @@ function readData() {
     precioOriginal: string;
     precioDescuento: string;
     descuento: string;
+    nuevoPrecio: string;
     imagen: string;
-    etiqueta: string;
   }>;
 }
 
@@ -32,8 +51,8 @@ function writeData(data: Array<{
   precioOriginal: string;
   precioDescuento: string;
   descuento: string;
+  nuevoPrecio: string;
   imagen: string;
-  etiqueta: string;
 }>) {
   const raw = readFileSync(getDataPath(), 'utf-8');
   const parsed = JSON.parse(raw);
@@ -58,8 +77,8 @@ export const GET: APIRoute = async () => {
 export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
-    const { titulo, descripcion, precioOriginal, precioDescuento, descuento, imagen, etiqueta } = body;
-    if (!titulo || !descripcion || !precioOriginal || !precioDescuento || !descuento || !imagen || !etiqueta) {
+    const { titulo, descripcion, precioOriginal, precioDescuento, imagen } = body;
+    if (!titulo || !descripcion || !precioOriginal || precioDescuento === undefined || !imagen) {
       return new Response(JSON.stringify({ error: 'Todos los campos son requeridos' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' }
@@ -67,15 +86,16 @@ export const POST: APIRoute = async ({ request }) => {
     }
     const data = readData();
     const maxId = data.reduce((max, promo) => Math.max(max, promo.id), 0);
+    const { nuevoPrecio, descuento } = calculatePromotion(String(precioOriginal), String(precioDescuento));
     data.push({
       id: maxId + 1,
       titulo: String(titulo),
       descripcion: String(descripcion),
-      precioOriginal: String(precioOriginal),
-      precioDescuento: String(precioDescuento),
-      descuento: String(descuento),
-      imagen: String(imagen),
-      etiqueta: String(etiqueta)
+      precioOriginal: formatPrice(parsePrice(String(precioOriginal))),
+      precioDescuento: formatPrice(parsePrice(String(precioDescuento))),
+      descuento,
+      nuevoPrecio,
+      imagen: String(imagen)
     });
     writeData(data);
     return new Response(JSON.stringify({ [ROOT_KEY]: data }), {
@@ -93,8 +113,8 @@ export const POST: APIRoute = async ({ request }) => {
 export const PUT: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
-    const { id, titulo, descripcion, precioOriginal, precioDescuento, descuento, imagen, etiqueta } = body;
-    if (id === undefined || !titulo || !descripcion || !precioOriginal || !precioDescuento || !descuento || !imagen || !etiqueta) {
+    const { id, titulo, descripcion, precioOriginal, precioDescuento, imagen } = body;
+    if (id === undefined || !titulo || !descripcion || !precioOriginal || precioDescuento === undefined || !imagen) {
       return new Response(JSON.stringify({ error: 'Datos inválidos' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' }
@@ -108,15 +128,16 @@ export const PUT: APIRoute = async ({ request }) => {
         headers: { 'Content-Type': 'application/json' }
       });
     }
+    const { nuevoPrecio, descuento } = calculatePromotion(String(precioOriginal), String(precioDescuento));
     data[index] = {
       id: Number(id),
       titulo: String(titulo),
       descripcion: String(descripcion),
-      precioOriginal: String(precioOriginal),
-      precioDescuento: String(precioDescuento),
-      descuento: String(descuento),
-      imagen: String(imagen),
-      etiqueta: String(etiqueta)
+      precioOriginal: formatPrice(parsePrice(String(precioOriginal))),
+      precioDescuento: formatPrice(parsePrice(String(precioDescuento))),
+      descuento,
+      nuevoPrecio,
+      imagen: String(imagen)
     };
     writeData(data);
     return new Response(JSON.stringify({ [ROOT_KEY]: data }), {

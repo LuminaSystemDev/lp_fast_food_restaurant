@@ -27,9 +27,6 @@ import promociones from '../../data/promotions.json';
                             loading="lazy"
                         />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" aria-hidden="true"></div>
-                        <span class="absolute top-4 left-4 rounded-full bg-orange-500 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
-                            {promo.etiqueta}
-                        </span>
                         <span class="absolute top-4 right-4 rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-600 shadow-lg">
                             -{promo.descuento}
                         </span>
@@ -43,7 +40,7 @@ import promociones from '../../data/promotions.json';
                         </p>
                         <div class="mt-4 flex items-baseline gap-3">
                             <span class="font-header text-3xl font-bold text-[var(--secundary-text-color)]">
-                                {promo.precioDescuento}
+                                {promo.nuevoPrecio}
                             </span>
                             <span class="text-sm text-gray-400 line-through">
                                 {promo.precioOriginal}
