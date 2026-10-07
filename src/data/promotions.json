@@ -1,0 +1,34 @@
+{
+  "promociones": [
+    {
+      "id": 1,
+      "titulo": "Combo Eclipse",
+      "descripcion": "Lleva la hamburguesa Eclipse de Umam + papas fritas + refresco.",
+      "precioOriginal": "15$",
+      "precioDescuento": "10$",
+      "descuento": "33%",
+      "imagen": "/menu-images/Burguer-01.jpg",
+      "etiqueta": "2x1"
+    },
+    {
+      "id": 2,
+      "titulo": "Pizza Volcán",
+      "descripcion": "Pizza Volcán de Sicilia grande + aros de cebolla.",
+      "precioOriginal": "18$",
+      "precioDescuento": "12$",
+      "descuento": "33%",
+      "imagen": "/menu-images/Pizza-02.jpg",
+      "etiqueta": "30% OFF"
+    },
+    {
+      "id": 3,
+      "titulo": "Perros Vikingos",
+      "descripcion": "Dos perros Vikingos Ahumados + salsa de la casa.",
+      "precioOriginal": "20$",
+      "precioDescuento": "14$",
+      "descuento": "30%",
+      "imagen": "/menu-images/Hot-dog-02.jpg",
+      "etiqueta": "Envío Gratis"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import AdminDashboard from '../../components/admin/AdminDashboard.astro';
 import categoriesData from '../../data/collection-of-menu-categories.json';
 import labelsData from '../../data/collections-of-menu-labels.json';
 import foodsData from '../../data/food-collection.json';
+import promotionsData from '../../data/promotions.json';
 
 const authCookie = Astro.cookies.get('admin_auth');
 const isAuthenticated = authCookie?.value === 'authenticated';
@@ -26,6 +27,7 @@ const images = [
       categories={categoriesData.menuCategories}
       labels={labelsData.menuLabels}
       foods={foodsData.alimentos}
+      promotions={promotionsData.promociones}
       images={images}
     />
   ) : (

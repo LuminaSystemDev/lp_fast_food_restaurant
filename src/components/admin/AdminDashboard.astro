@@ -9,11 +9,22 @@ interface Props {
     descripcion: string;
     imagen: string;
     etiquetas: string[];
+    disponibilidad?: string;
+  }>;
+  promotions: Array<{
+    id: number;
+    titulo: string;
+    descripcion: string;
+    precioOriginal: string;
+    precioDescuento: string;
+    descuento: string;
+    imagen: string;
+    etiqueta: string;
   }>;
   images: string[];
 }
 
-const { categories, labels, foods, images } = Astro.props;
+const { categories, labels, foods, promotions, images } = Astro.props;
 ---
 
 <div class="min-h-screen bg-[var(--bg-color)]">
@@ -55,6 +66,12 @@ const { categories, labels, foods, images } = Astro.props;
           >
             Etiquetas
           </button>
+          <button
+            data-tab="promotions"
+            class="tab-btn flex-1 py-4 px-6 text-center border-b-2 border-transparent text-gray-500 font-bold uppercase tracking-wider text-sm hover:text-gray-700 transition-colors"
+          >
+            Promociones
+          </button>
         </nav>
       </div>
 
@@ -95,6 +112,13 @@ const { categories, labels, foods, images } = Astro.props;
               <p class="text-gray-500 text-lg">No hay comidas creadas.</p>
             </div>
           </div>
+
+          <div id="promotions-tab" class="tab-panel hidden">
+            <div id="promotions-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="promotions-empty" class="hidden text-center py-12">
+              <p class="text-gray-500 text-lg">No hay promociones creadas.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -107,11 +131,12 @@ const { categories, labels, foods, images } = Astro.props;
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
 </div>
 
-<script define:vars={{ categories, labels, foods, images }}>
+<script define:vars={{ categories, labels, foods, promotions, images }}>
   window.initialData = {
     categories: {categories},
     labels: {labels},
     foods: {foods},
+    promotions: {promotions},
     images
   };
 </script>
@@ -125,7 +150,8 @@ const { categories, labels, foods, images } = Astro.props;
   const tabTitles: Record<string, string> = {
     categories: 'Categorías',
     labels: 'Etiquetas',
-    foods: 'Comidas'
+    foods: 'Comidas',
+    promotions: 'Promociones'
   };
 
   function showToast(message: string, type: 'success' | 'error' = 'success') {
@@ -159,6 +185,7 @@ const { categories, labels, foods, images } = Astro.props;
     if (tab === 'categories') renderCategories();
     else if (tab === 'labels') renderLabels();
     else if (tab === 'foods') renderFoods();
+    else if (tab === 'promotions') renderPromotions();
   }
 
   function renderCategories() {
@@ -255,6 +282,43 @@ const { categories, labels, foods, images } = Astro.props;
               <button data-action="edit-food" data-nombre="${food.nombre}" class="flex-1 py-2 px-2.5 rounded-lg bg-blue-50 text-blue-600 font-bold text-xs uppercase tracking-wider hover:bg-blue-100 transition-colors">Editar</button>
               <button data-action="delete-food" data-nombre="${food.nombre}" class="flex-1 py-2 px-2.5 rounded-lg bg-red-50 text-red-600 font-bold text-xs uppercase tracking-wider hover:bg-red-100 transition-colors">Eliminar</button>
             </div>
+          </div>
+        </div>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  function renderPromotions() {
+    const list = document.getElementById('promotions-list')!;
+    const empty = document.getElementById('promotions-empty')!;
+    const data = initialData.promotions.promotions;
+    list.innerHTML = '';
+    if (data.length === 0) {
+      empty.classList.remove('hidden');
+      return;
+    }
+    empty.classList.add('hidden');
+    data.forEach(promo => {
+      const card = document.createElement('div');
+      card.className = 'bg-[var(--bg-color-cards)] rounded-2xl shadow-md border border-gray-100 overflow-hidden hover:shadow-xl transition-shadow duration-300';
+      card.innerHTML = `
+        <div class="relative h-48 overflow-hidden">
+          <img src="${promo.imagen}" alt="${promo.titulo}" class="w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" aria-hidden="true"></div>
+          <span class="absolute top-3 left-3 rounded-full bg-orange-500 px-2 py-1 text-xs font-bold uppercase tracking-wider text-white shadow">${promo.etiqueta}</span>
+          <span class="absolute top-3 right-3 rounded-full bg-white px-2 py-1 text-xs font-bold uppercase tracking-wider text-orange-600 shadow">-${promo.descuento}</span>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+          <h3 class="font-header text-xl font-bold text-gray-900 leading-tight">${promo.titulo}</h3>
+          <p class="text-sm text-gray-600 line-clamp-2">${promo.descripcion}</p>
+          <div class="flex items-baseline gap-2">
+            <span class="font-header text-xl font-bold text-[var(--secundary-text-color)]">${promo.precioDescuento}</span>
+            <span class="text-sm text-gray-400 line-through">${promo.precioOriginal}</span>
+          </div>
+          <div class="flex gap-2 mt-2">
+            <button data-action="edit-promotion" data-id="${promo.id}" class="flex-1 py-2 px-2.5 rounded-lg bg-blue-50 text-blue-600 font-bold text-xs uppercase tracking-wider hover:bg-blue-100 transition-colors">Editar</button>
+            <button data-action="delete-promotion" data-id="${promo.id}" class="flex-1 py-2 px-2.5 rounded-lg bg-red-50 text-red-600 font-bold text-xs uppercase tracking-wider hover:bg-red-100 transition-colors">Eliminar</button>
           </div>
         </div>
       `;
@@ -396,6 +460,59 @@ const { categories, labels, foods, images } = Astro.props;
     return html;
   }
 
+  function getPromotionForm(promotion?: any) {
+    editingId = promotion?.id ?? null;
+    const title = promotion ? 'Editar Promoción' : 'Nueva Promoción';
+    return `
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-header text-2xl font-bold text-gray-900">${title}</h3>
+          <button id="close-modal" class="text-gray-400 hover:text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <form id="promotion-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Título</label>
+            <input type="text" name="titulo" value="${promotion?.titulo ?? ''}" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
+            <textarea name="descripcion" rows="3" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900">${promotion?.descripcion ?? ''}</textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Precio original</label>
+              <input type="text" name="precioOriginal" value="${promotion?.precioOriginal ?? ''}" required placeholder="15$" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Precio descuento</label>
+              <input type="text" name="precioDescuento" value="${promotion?.precioDescuento ?? ''}" required placeholder="10$" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Descuento</label>
+              <input type="text" name="descuento" value="${promotion?.descuento ?? ''}" required placeholder="33%" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Etiqueta</label>
+              <input type="text" name="etiqueta" value="${promotion?.etiqueta ?? ''}" required placeholder="30% OFF" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Imagen</label>
+            <input type="url" name="imagen" value="${promotion?.imagen ?? ''}" required placeholder="/menu-images/example.jpg" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900" />
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-[var(--bg-color-btns)] text-white font-bold uppercase tracking-wider shadow-md hover:brightness-110 transition-all">Guardar</button>
+            <button type="button" id="cancel-modal" class="px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold uppercase tracking-wider hover:bg-gray-200 transition-colors">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    `;
+  }
+
   function getDeleteConfirm(type: string, name: string) {
     return `
       <div class="p-6">
@@ -428,6 +545,7 @@ const { categories, labels, foods, images } = Astro.props;
     if (currentTab === 'categories') renderCategories();
     else if (currentTab === 'labels') renderLabels();
     else if (currentTab === 'foods') renderFoods();
+    else if (currentTab === 'promotions') renderPromotions();
   }
 
   document.getElementById('tabs')?.addEventListener('click', (e) => {
@@ -441,6 +559,7 @@ const { categories, labels, foods, images } = Astro.props;
     if (currentTab === 'categories') openModal(getCategoryForm());
     else if (currentTab === 'labels') openModal(getLabelForm());
     else if (currentTab === 'foods') openModal(getFoodForm());
+    else if (currentTab === 'promotions') openModal(getPromotionForm());
   });
 
   document.getElementById('modal-overlay')?.addEventListener('click', (e) => {
@@ -492,6 +611,20 @@ const { categories, labels, foods, images } = Astro.props;
     } else if (action === 'delete-food') {
       deleteTarget = { type: 'food', name: nombre! };
       openModal(getDeleteConfirm('comida', nombre!));
+    }
+  });
+
+  document.getElementById('promotions-list')?.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest('button');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const id = Number(btn.dataset.id);
+    if (action === 'edit-promotion') {
+      const promo = initialData.promotions.promotions.find(p => p.id === id);
+      if (promo) openModal(getPromotionForm(promo));
+    } else if (action === 'delete-promotion') {
+      deleteTarget = { type: 'promotion', id };
+      openModal(getDeleteConfirm('promoción', initialData.promotions.promotions.find(p => p.id === id)!.titulo));
     }
   });
 
@@ -555,13 +688,37 @@ const { categories, labels, foods, images } = Astro.props;
         const data = await res.json();
         showToast(data.error || 'Error al guardar', 'error');
       }
+    } else if (target.id === 'promotion-form') {
+      e.preventDefault();
+      const formData = new FormData(target);
+      const body = {
+        titulo: formData.get('titulo'),
+        descripcion: formData.get('descripcion'),
+        precioOriginal: formData.get('precioOriginal'),
+        precioDescuento: formData.get('precioDescuento'),
+        descuento: formData.get('descuento'),
+        imagen: formData.get('imagen'),
+        etiqueta: formData.get('etiqueta')
+      };
+      const res = await fetch('/api/admin/promotions', {
+        method: editingId ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editingId ? { ...body, id: editingId } : body)
+      });
+      if (res.ok) {
+        showToast(editingId ? 'Promoción actualizada' : 'Promoción creada');
+        closeModal();
+        await refreshCurrentTab();
+      } else {
+        showToast('Error al guardar', 'error');
+      }
     }
   });
 
   document.getElementById('modal-overlay')?.addEventListener('click', async (e) => {
     if ((e.target as HTMLElement).id !== 'confirm-delete') return;
     if (!deleteTarget) return;
-    const endpointMap: Record<string, string> = { category: 'categories', label: 'labels', food: 'foods' };
+    const endpointMap: Record<string, string> = { category: 'categories', label: 'labels', food: 'foods', promotion: 'promotions' };
     const idMap: Record<string, string | number> = {
       category: deleteTarget.id!,
       label: deleteTarget.id!,
@@ -569,6 +726,7 @@ const { categories, labels, foods, images } = Astro.props;
     };
     const body: any = {};
     if (deleteTarget.type === 'food') body.nombre = deleteTarget.name;
+    else if (deleteTarget.type === 'promotion') body.id = deleteTarget.id;
     else body.id = deleteTarget.id;
 
     const res = await fetch(`/api/admin/${endpointMap[deleteTarget.type]}`, {
