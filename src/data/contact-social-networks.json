@@ -1,0 +1,27 @@
+{
+    "social_networks": [
+        {
+            "id": 1,
+            "name": "Facebook",
+            "url": ""
+        },
+        {
+            "id": 2,
+            "name": "Instagram",
+            "url": ""
+        },
+        {
+            "id": 3,
+            "name": "TikTok",
+            "url": ""
+        }
+    ],
+
+    "contact": [
+        {
+            "id": 1,
+            "name": "Whatsapp",
+            "number": ""
+        }
+    ] 
+}

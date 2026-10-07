@@ -1,0 +1,39 @@
+{
+    "days": [
+        {
+            "day": "Monday",
+            "open": "10:00 AM",
+            "close": "10:00 PM"
+        },
+        {
+            "day": "Tuesday",
+            "open": "",
+            "close": ""
+        },
+        {
+            "day": "Wednesday",
+            "open": "",
+            "close": ""
+        },
+        {
+            "day": "Thursday",
+            "open": "",
+            "close": ""
+        },
+        {
+            "day": "Friday",
+            "open": "",
+            "close": ""
+        },
+        {
+            "day": "Saturday",
+            "open": "",
+            "close": ""
+        },
+        {
+            "day": "Sunday",
+            "open": "",
+            "close": ""
+        }
+    ]
+}
