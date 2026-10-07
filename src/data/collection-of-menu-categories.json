@@ -11,6 +11,18 @@
     {
       "id": 3,
       "name": "Pizzas"
+    },
+    {
+      "id": 4,
+      "name": "Bebidas"
+    },
+    {
+      "id": 5,
+      "name": "Combos"
+    },
+    {
+      "id": 6,
+      "name": "Postres"
     }
   ]
 }

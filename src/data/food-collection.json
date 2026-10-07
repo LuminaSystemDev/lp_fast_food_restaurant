@@ -5,7 +5,7 @@
       "categoria": "Hamburguesas",
       "precio": "13$",
       "descripcion": "Medallón artesanal de garbanzo y quinoa crujiente, cubierta con láminas de aguacate tatemado, emulsión de chipotle y miel, y un nido de brotes de alfalfa frescos. Un choque vibrante entre lo picante y lo refrescante.",
-      "imagen": "/menu-images/Burguer-03.jpg",
+      "imagen": "https://i.pinimg.com/1200x/c1/7f/d7/c17fd7aa12c040fbe7abdb67ebfcf665.jpg",
       "etiquetas": [
         "🌱 Vegano"
       ]
@@ -15,7 +15,7 @@
       "categoria": "Perros",
       "precio": "7$",
       "descripcion": "Un viaje directo al sabor nipon. Salchicha de cerdo premium bañada en salsa teriyaki espesa, mayonesa de kewpie, virutas de alga nori y una lluvia de cebollín picado. Se sirve en un pan al vapor que se deshace en la boca",
-      "imagen": "/menu-images/Hot-dog-01.jpg",
+      "imagen": "https://i.pinimg.com/1200x/65/a0/ae/65a0aedea31ee68c1ef6e77bb6e97cf0.jpg",
       "etiquetas": []
     },
     {
@@ -23,7 +23,7 @@
       "categoria": "Perros",
       "precio": "9$",
       "descripcion": "Rudo y reconfortante. Salchicha ahumada envuelta en tocino crujiente, cubierta con una generosa capa de chucrut artesanal, mostaza de Dijon antigua y lluvia de cebolla frita para ese crunch que conquista cualquier batalla.",
-      "imagen": "/menu-images/Hot-dog-02.jpg",
+      "imagen": "https://i.pinimg.com/736x/b9/ed/5a/b9ed5a3ac7b473ac010a90cce0c2de70.jpg",
       "etiquetas": []
     },
     {
@@ -31,7 +31,7 @@
       "categoria": "Pizzas",
       "precio": "8$",
       "descripcion": "Sofisticación sobre masa madre. Base de crema de queso de cabra, uvas tintas rostizadas al romero, lascas de jamón serrano y un hilo de reducción de vino tinto. Una pizza que se siente como un brindis en la Toscana.",
-      "imagen": "/menu-images/Pizza-01.jpg",
+      "imagen": "https://i.pinimg.com/736x/73/0e/90/730e90f6445772b7aebe7735e51f962e.jpg",
       "etiquetas": []
     },
     {
@@ -39,9 +39,29 @@
       "categoria": "Pizzas",
       "precio": "10$",
       "descripcion": "Solo para valientes. Salsa de tomates San Marzano picantes, mozzarella di bufala, pepperoni artesanal de corte grueso y un toque final de hot honey (miel infusionada con chiles). La explosión de sabor que tu paladar estaba esperando.",
-      "imagen": "/menu-images/Pizza-02.jpg",
+      "imagen": "https://i.pinimg.com/736x/bf/2e/33/bf2e33e855aa0ee4af4f1771b7249c85.jpg",
       "etiquetas": [
         "🌶️ Picante"
+      ]
+    },
+    {
+      "nombre": "Coctel vida exotica",
+      "categoria": "Bebidas",
+      "precio": "5$",
+      "descripcion": "Refresca tu dia con nuetra variedad de deliciosos cocteles hechos a partir de frutas frescas y exoticas.",
+      "imagen": "https://i.pinimg.com/1200x/84/86/68/8486689433594c147d269e555acb4932.jpg",
+      "etiquetas": [
+        "Refrescante 🧊"
+      ]
+    },
+    {
+      "nombre": "Dulce vita",
+      "categoria": "Postres",
+      "precio": "7$",
+      "descripcion": "Saborea el cielo con nuestra exquisita torta de chocolate dulce... Sabor irresistible e inigualable. ",
+      "imagen": "https://i.pinimg.com/736x/c2/33/fb/c233fb7b0a6291e2533b7a01b334f2e9.jpg",
+      "etiquetas": [
+        "Nuevo 💥"
       ]
     }
   ]
