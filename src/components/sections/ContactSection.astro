@@ -1,17 +1,31 @@
 ---
-const horarios = [
-    { dia: 'Lunes', apertura: '11:00', cierre: '23:00' },
-    { dia: 'Martes', apertura: '11:00', cierre: '23:00' },
-    { dia: 'Miércoles', apertura: '11:00', cierre: '23:00' },
-    { dia: 'Jueves', apertura: '11:00', cierre: '23:00' },
-    { dia: 'Viernes', apertura: '11:00', cierre: '00:00' },
-    { dia: 'Sábado', apertura: '11:00', cierre: '00:00' },
-    { dia: 'Domingo', apertura: '11:00', cierre: '22:00' },
-];
+import SocialNetworks from '../SocialNetworks.astro';
+import socialNetworksData from '../../data/contact-social-networks.json';
+import schedulesData from '../../data/schedules.json';
+import locationData from '../../data/location.json';
+
+const dayMap: Record<string, string> = {
+  Monday: 'Lunes',
+  Tuesday: 'Martes',
+  Wednesday: 'Miércoles',
+  Thursday: 'Jueves',
+  Friday: 'Viernes',
+  Saturday: 'Sábado',
+  Sunday: 'Domingo'
+};
+
+const horarios = schedulesData.days.map(d => ({
+  dia: dayMap[d.day] || d.day,
+  open: d.open,
+  close: d.close,
+  open_period: d.open_period || 'AM',
+  close_period: d.close_period || 'AM'
+}));
 
 const direccion = 'Av. Universidad, Maturín, Monagas, Venezuela';
 const telefono = '+58 000 000 0000';
-const googleMapsUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3920.1234567890!2d-63.123456!3d9.123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOMKwMDcnMDAuMCJOIDc2wrAwNycwMC4wIlc!5e0!3m2!1ses!2sve!4v1234567890';
+const googleMapsUrl = locationData.ubicacion[0]?.url || 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3920.1234567890!2d-63.123456!3d9.123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOMKwMDcnMDAuMCJOIDc2wrAwNycwMC4wIlc!5e0!3m2!1ses!2sve!4v1234567890';
+const activeSocialNetworks = socialNetworksData.social_networks.filter(network => network.url && network.url.trim() !== '');
 ---
 
 <section id="contacto" class="contact-section bg-[#0f0f0f] py-16 sm:py-24 text-white">
@@ -40,7 +54,7 @@ const googleMapsUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d392
                         {horarios.map((h) => (
                             <li class="flex justify-between text-sm text-gray-300 py-2 border-b border-white/5 last:border-0">
                                 <span class="font-medium">{h.dia}</span>
-                                <span class="text-gray-400">{h.apertura} - {h.cierre}</span>
+                                <span class="text-gray-400">{h.open}{h.open_period ? ` ${h.open_period}` : ''} - {h.close}{h.close_period ? ` ${h.close_period}` : ''}</span>
                             </li>
                         ))}
                     </ul>
@@ -49,23 +63,11 @@ const googleMapsUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d392
                 <!-- Redes sociales -->
                 <div>
                     <h3 class="font-header text-2xl mb-4">Síguenos</h3>
-                    <div class="flex flex-wrap gap-4">
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="inline-flex items-center justify-center rounded-full bg-white/5 p-3 border border-white/10 transition-all duration-200 hover:bg-orange-500 hover:border-orange-500 hover:shadow-[0_0_20px_rgba(255,119,40,0.4)] hover:-translate-y-1">
-                            <svg class="h-8 w-8 text-gray-400 transition-colors duration-200 group-hover:text-white" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                            </svg>
-                        </a>
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="inline-flex items-center justify-center rounded-full bg-white/5 p-3 border border-white/10 transition-all duration-200 hover:bg-orange-500 hover:border-orange-500 hover:shadow-[0_0_20px_rgba(255,119,40,0.4)] hover:-translate-y-1">
-                            <svg class="h-8 w-8 text-gray-400 transition-colors duration-200 group-hover:text-white" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                            </svg>
-                        </a>
-                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="inline-flex items-center justify-center rounded-full bg-white/5 p-3 border border-white/10 transition-all duration-200 hover:bg-orange-500 hover:border-orange-500 hover:shadow-[0_0_20px_rgba(255,119,40,0.4)] hover:-translate-y-1">
-                            <svg class="h-8 w-8 text-gray-400 transition-colors duration-200 group-hover:text-white" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                            </svg>
-                        </a>
-                    </div>
+                    {activeSocialNetworks.length > 0 ? (
+                        <SocialNetworks socialNetworks={activeSocialNetworks} />
+                    ) : (
+                        <p class="text-gray-400 text-sm">Próximamente</p>
+                    )}
                 </div>
             </div>
 
@@ -97,6 +99,15 @@ const googleMapsUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d392
 </section>
 
 <script>
+    function convertirAFlotante(time: string, period: string) {
+        if (!time) return 0;
+        const [hours, minutes] = time.split(':').map(Number);
+        let h = hours;
+        if (period === 'PM' && h !== 12) h += 12;
+        if (period === 'AM' && h === 12) h = 0;
+        return h + (minutes / 60);
+    }
+
     function actualizarEstado() {
         const estadoEl = document.getElementById('estado');
         if (!estadoEl) return;
@@ -111,8 +122,14 @@ const googleMapsUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d392
         const hoy = diasSemana[diaSemana];
         const horarioHoy = horarios[hoy];
 
-        const apertura = parseFloat(horarioHoy.apertura.replace(':', '.'));
-        const cierre = parseFloat(horarioHoy.cierre.replace(':', '.'));
+        const apertura = convertirAFlotante(horarioHoy.open, horarioHoy.open_period);
+        const cierre = convertirAFlotante(horarioHoy.close, horarioHoy.close_period);
+
+        if (apertura === 0 && cierre === 0) {
+            estadoEl.textContent = 'Cerrado';
+            estadoEl.className = 'rounded-full bg-red-500 px-3 py-1 text-xs font-bold uppercase tracking-wider';
+            return;
+        }
 
         const abierto = tiempoActual >= apertura && tiempoActual < cierre;
 

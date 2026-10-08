@@ -22,18 +22,56 @@ interface Props {
     imagen: string;
   }>;
   images: string[];
+  socialNetworks: Array<{ id: number; name: string; url: string }>;
+  contact: Array<{ id: number; name: string; number: string }>;
+  schedules: Array<{ day: string; open: string; close: string; open_period: string; close_period: string }>;
+  location: Array<{ id: number; name: string; url: string }>;
 }
 
-const { categories, labels, foods, promotions, images } = Astro.props;
+const { categories, labels, foods, promotions, images, socialNetworks, contact, schedules, location } = Astro.props;
 ---
 
 <div class="min-h-screen bg-[var(--bg-color)]">
   <header class="bg-white shadow-sm border-b border-gray-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <h1 class="font-header text-3xl font-bold text-[var(--secundary-text-color)]">
-          Big Burguer Admin
-        </h1>
+        <button
+          id="social-networks-btn"
+          class="px-4 py-2 rounded-lg bg-blue-500 text-white font-bold text-sm uppercase tracking-wider shadow-sm hover:bg-blue-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+          title="Redes Sociales"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+          </svg>
+        </button>
+        <button
+          id="whatsapp-btn"
+          class="px-4 py-2 rounded-lg bg-green-500 text-white font-bold text-sm uppercase tracking-wider shadow-sm hover:bg-green-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-offset-2"
+          title="WhatsApp"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </button>
+        <button
+          id="schedule-btn"
+          class="px-4 py-2 rounded-lg bg-purple-500 text-white font-bold text-sm uppercase tracking-wider shadow-sm hover:bg-purple-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2"
+          title="Horarios"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
+        <button
+          id="location-btn"
+          class="px-4 py-2 rounded-lg bg-orange-500 text-white font-bold text-sm uppercase tracking-wider shadow-sm hover:bg-orange-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2"
+          title="Ubicación"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
       </div>
       <button
         id="logout-btn"
@@ -131,12 +169,16 @@ const { categories, labels, foods, promotions, images } = Astro.props;
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
 </div>
 
-<script define:vars={{ categories, labels, foods, promotions, images }}>
+<script define:vars={{ categories, labels, foods, promotions, images, socialNetworks, contact, schedules, location }}>
   window.initialData = {
     categories: {categories},
     labels: {labels},
     foods: {foods},
     promotions: {promotions},
+    socialNetworks: { social_networks: socialNetworks },
+    contact: { contact },
+    schedules: { days: schedules },
+    location: { ubicacion: location },
     images
   };
 </script>
@@ -736,5 +778,308 @@ const { categories, labels, foods, promotions, images } = Astro.props;
     window.location.href = '/admin';
   });
 
+  document.getElementById('social-networks-btn')?.addEventListener('click', () => {
+    const networks = (initialData.socialNetworks?.social_networks ?? []) as Array<{ id: number; name: string; url: string }>;
+    const formItems = networks.map(network => `
+      <div class="space-y-2">
+        <label class="block text-sm font-bold text-gray-700 uppercase tracking-wider">${network.name}</label>
+        <input
+          type="url"
+          name="url_${network.id}"
+          value="${network.url}"
+          placeholder="https://ejemplo.com"
+          class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900"
+        />
+      </div>
+    `).join('');
+
+    openModal(`
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-header text-2xl font-bold text-gray-900">Redes Sociales</h3>
+          <button id="close-modal" class="text-gray-400 hover:text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <form id="social-networks-form" class="space-y-4">
+          ${formItems}
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-[var(--bg-color-btns)] text-white font-bold uppercase tracking-wider shadow-md hover:brightness-110 transition-all">Guardar</button>
+            <button type="button" id="cancel-modal" class="px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold uppercase tracking-wider hover:bg-gray-200 transition-colors">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    `);
+  });
+
+  document.getElementById('whatsapp-btn')?.addEventListener('click', () => {
+    const contacts = (initialData.contact?.contact ?? []) as Array<{ id: number; name: string; number: string }>;
+    const whatsapp = contacts.find(c => c.name.toLowerCase() === 'whatsapp') || contacts[0];
+    openModal(`
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-header text-2xl font-bold text-gray-900">WhatsApp</h3>
+          <button id="close-modal" class="text-gray-400 hover:text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <form id="whatsapp-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Número de teléfono</label>
+            <input
+              type="tel"
+              name="number"
+              value="${whatsapp ? whatsapp.number : ''}"
+              placeholder="+58 000 000 0000"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900"
+            />
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-[var(--bg-color-btns)] text-white font-bold uppercase tracking-wider shadow-md hover:brightness-110 transition-all">Guardar</button>
+            <button type="button" id="cancel-modal" class="px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold uppercase tracking-wider hover:bg-gray-200 transition-colors">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    `);
+  });
+
+  document.getElementById('schedule-btn')?.addEventListener('click', () => {
+    const days = (initialData.schedules?.days ?? []) as Array<{ day: string; open: string; close: string }>;
+    const dayOptions = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const dayLabels: Record<string, string> = {
+      Monday: 'Lunes',
+      Tuesday: 'Martes',
+      Wednesday: 'Miércoles',
+      Thursday: 'Jueves',
+      Friday: 'Viernes',
+      Saturday: 'Sábado',
+      Sunday: 'Domingo'
+    };
+
+    const formItems = dayOptions.map(day => {
+      const dayData = days.find(d => d.day === day) || { day, open: '', close: '', open_period: 'AM', close_period: 'AM' };
+      const openTime = dayData.open || '';
+      const closeTime = dayData.close || '';
+      const openPeriod = dayData.open_period || 'AM';
+      const closePeriod = dayData.close_period || 'AM';
+
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-gray-700 uppercase tracking-wider mb-1">${dayLabels[day] || day}</label>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs text-gray-500 mb-1">Abre</label>
+                <input
+                  type="text"
+                  name="open_time_${day}"
+                  value="${openTime}"
+                  placeholder="5:00"
+                  class="schedule-time w-full px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900 text-center"
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-500 mb-1">Cierra</label>
+                <input
+                  type="text"
+                  name="close_time_${day}"
+                  value="${closeTime}"
+                  placeholder="11:00"
+                  class="schedule-time w-full px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900 text-center"
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+              <div>
+                <label class="block text-xs text-gray-500 mb-1">Periodo abre</label>
+                <select name="open_period_${day}" class="schedule-period w-full px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900 text-center">
+                  <option value="AM" ${openPeriod === 'AM' ? 'selected' : ''}>AM</option>
+                  <option value="PM" ${openPeriod === 'PM' ? 'selected' : ''}>PM</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-gray-500 mb-1">Periodo cierra</label>
+                <select name="close_period_${day}" class="schedule-period w-full px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900 text-center">
+                  <option value="AM" ${closePeriod === 'AM' ? 'selected' : ''}>AM</option>
+                  <option value="PM" ${closePeriod === 'PM' ? 'selected' : ''}>PM</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    openModal(`
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-header text-2xl font-bold text-gray-900">Horarios</h3>
+          <button id="close-modal" class="text-gray-400 hover:text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <form id="schedule-form" class="space-y-4">
+          ${formItems}
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-[var(--bg-color-btns)] text-white font-bold uppercase tracking-wider shadow-md hover:brightness-110 transition-all">Guardar</button>
+            <button type="button" id="cancel-modal" class="px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold uppercase tracking-wider hover:bg-gray-200 transition-colors">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    `);
+  });
+
+  document.getElementById('location-btn')?.addEventListener('click', () => {
+    const locations = (initialData.location?.ubicacion ?? []) as Array<{ id: number; name: string; url: string }>;
+    const currentLocation = locations[0] || { id: 1, name: 'Google Maps', url: '' };
+    openModal(`
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-header text-2xl font-bold text-gray-900">Ubicación</h3>
+          <button id="close-modal" class="text-gray-400 hover:text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <form id="location-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">URL de Google Maps</label>
+            <input
+              type="url"
+              name="url"
+              value="${currentLocation ? currentLocation.url : ''}"
+              placeholder="https://www.google.com/maps/embed?..."
+              required
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900"
+            />
+            <p class="text-xs text-gray-500 mt-1">Ingresa la URL de incrustación de Google Maps</p>
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-[var(--bg-color-btns)] text-white font-bold uppercase tracking-wider shadow-md hover:brightness-110 transition-all">Guardar</button>
+            <button type="button" id="cancel-modal" class="px-6 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold uppercase tracking-wider hover:bg-gray-200 transition-colors">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    `);
+  });
+
+  document.getElementById('modal-content')?.addEventListener('submit', async (e) => {
+    const target = e.target as HTMLElement;
+    if (target.id === 'social-networks-form') {
+      e.preventDefault();
+      const networks = (initialData.socialNetworks?.social_networks ?? []) as Array<{ id: number; name: string; url: string }>;
+      const updatedNetworks = networks.map(network => ({
+        id: network.id,
+        url: (target.querySelector(`input[name="url_${network.id}"]`) as HTMLInputElement)?.value || network.url
+      }));
+      const res = await fetch('/api/admin/social-networks', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ social_networks: updatedNetworks })
+      });
+      if (res.ok) {
+        showToast('Redes sociales actualizadas');
+        closeModal();
+        initialData.socialNetworks = { social_networks: (await res.json()).social_networks };
+      } else {
+        showToast('Error al guardar', 'error');
+      }
+    } else if (target.id === 'whatsapp-form') {
+      e.preventDefault();
+      const contacts = (initialData.contact?.contact ?? []) as Array<{ id: number; name: string; number: string }>;
+      const updatedContacts = contacts.map(c => ({
+        ...c,
+        number: (target.querySelector('input[name="number"]') as HTMLInputElement)?.value || c.number
+      }));
+      const res = await fetch('/api/admin/contact', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contact: updatedContacts })
+      });
+      if (res.ok) {
+        showToast('Número de WhatsApp actualizado');
+        closeModal();
+        initialData.contact = { contact: (await res.json()).contact };
+      } else {
+        showToast('Error al guardar', 'error');
+      }
+    } else if (target.id === 'schedule-form') {
+      e.preventDefault();
+      const dayOptions = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      const updatedDays = dayOptions.map(day => {
+        const openTimeInput = target.querySelector(`input[name="open_time_${day}"]`) as HTMLInputElement;
+        const closeTimeInput = target.querySelector(`input[name="close_time_${day}"]`) as HTMLInputElement;
+        const openPeriodSelect = target.querySelector(`select[name="open_period_${day}"]`) as HTMLSelectElement;
+        const closePeriodSelect = target.querySelector(`select[name="close_period_${day}"]`) as HTMLSelectElement;
+
+        const openTime = openTimeInput?.value.trim() || '';
+        const closeTime = closeTimeInput?.value.trim() || '';
+        const openPeriod = openPeriodSelect?.value || 'AM';
+        const closePeriod = closePeriodSelect?.value || 'AM';
+
+        const normalizeTime = (time: string) => {
+          const cleaned = time.replace(/[^0-9:]/g, '');
+          if (!cleaned) return '';
+          const parts = cleaned.split(':');
+          const hours = parts[0] || '00';
+          const minutes = parts[1] || '00';
+          const h = hours.padStart(2, '0');
+          const m = minutes.padStart(2, '0');
+          return `${h}:${m}`;
+        };
+
+        return {
+          day,
+          open: normalizeTime(openTime),
+          close: normalizeTime(closeTime),
+          open_period: openPeriod,
+          close_period: closePeriod
+        };
+      });
+
+      const res = await fetch('/api/admin/schedules', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ days: updatedDays })
+      });
+      if (res.ok) {
+        showToast('Horarios actualizados');
+        closeModal();
+        initialData.schedules = { days: (await res.json()).days };
+      } else {
+        showToast('Error al guardar', 'error');
+      }
+    } else if (target.id === 'location-form') {
+      e.preventDefault();
+      const locations = (initialData.location?.ubicacion ?? []) as Array<{ id: number; name: string; url: string }>;
+      const updatedLocations = locations.map(loc => ({
+        ...loc,
+        url: (target.querySelector('input[name="url"]') as HTMLInputElement)?.value || loc.url
+      }));
+      const res = await fetch('/api/admin/location', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ubicacion: updatedLocations })
+      });
+      if (res.ok) {
+        showToast('Ubicación actualizada');
+        closeModal();
+        initialData.location = { ubicacion: (await res.json()).ubicacion };
+      } else {
+        showToast('Error al guardar', 'error');
+      }
+    }
+  });
+
   renderFoods();
+</script>
+
+<script>
+  document.addEventListener('input', (e) => {
+    const target = e.target as HTMLElement;
+    if (target.tagName === 'INPUT' && target.classList.contains('schedule-time')) {
+      const cleaned = target.value.replace(/[^0-9:]/g, '');
+      target.value = cleaned;
+    }
+  });
 </script>

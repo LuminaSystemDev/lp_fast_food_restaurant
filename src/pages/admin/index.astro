@@ -6,6 +6,9 @@ import categoriesData from '../../data/collection-of-menu-categories.json';
 import labelsData from '../../data/collections-of-menu-labels.json';
 import foodsData from '../../data/food-collection.json';
 import promotionsData from '../../data/promotions.json';
+import contactSocialNetworksData from '../../data/contact-social-networks.json';
+import schedulesData from '../../data/schedules.json';
+import locationData from '../../data/location.json';
 
 const authCookie = Astro.cookies.get('admin_auth');
 const isAuthenticated = authCookie?.value === 'authenticated';
@@ -23,13 +26,17 @@ const images = [
 
 <AdminLayout>
   {isAuthenticated ? (
-    <AdminDashboard
-      categories={categoriesData.menuCategories}
-      labels={labelsData.menuLabels}
-      foods={foodsData.alimentos}
-      promotions={promotionsData.promociones}
-      images={images}
-    />
+  <AdminDashboard
+    categories={categoriesData.menuCategories}
+    labels={labelsData.menuLabels}
+    foods={foodsData.alimentos}
+    promotions={promotionsData.promociones}
+    socialNetworks={contactSocialNetworksData.social_networks}
+    contact={contactSocialNetworksData.contact}
+    schedules={schedulesData.days}
+    location={locationData.ubicacion}
+    images={images}
+  />
   ) : (
     <LoginForm />
   )}
