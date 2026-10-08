@@ -22,9 +22,9 @@ const horarios = schedulesData.days.map(d => ({
   close_period: d.close_period || 'AM'
 }));
 
-const direccion = 'Av. Universidad, Maturín, Monagas, Venezuela';
+const direccion = locationData.ubicacion[0]?.address || 'Av. Universidad, Maturín, Monagas, Venezuela';
+const googleMapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(direccion)}&output=embed`;
 const telefono = '+58 000 000 0000';
-const googleMapsUrl = locationData.ubicacion[0]?.url || 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3920.1234567890!2d-63.123456!3d9.123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOMKwMDcnMDAuMCJOIDc2wrAwNycwMC4wIlc!5e0!3m2!1ses!2sve!4v1234567890';
 const activeSocialNetworks = socialNetworksData.social_networks.filter(network => network.url && network.url.trim() !== '');
 ---
 

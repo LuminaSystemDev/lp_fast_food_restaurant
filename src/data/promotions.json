@@ -8,7 +8,7 @@
       "precioDescuento": "10.00$",
       "descuento": "67%",
       "nuevoPrecio": "5.00$",
-      "imagen": "/menu-images/Burguer-01.jpg"
+      "imagen": "https://i.pinimg.com/736x/2d/c8/b5/2dc8b56f3c06f6201cc118d95cce56cd.jpg"
     },
     {
       "id": 2,
@@ -18,7 +18,7 @@
       "precioDescuento": "12.00$",
       "descuento": "67%",
       "nuevoPrecio": "6.00$",
-      "imagen": "/menu-images/Pizza-02.jpg"
+      "imagen": "https://i.pinimg.com/736x/de/85/34/de85343bbcd7902d400fd599e5f8b7f0.jpg"
     },
     {
       "id": 3,
@@ -28,7 +28,7 @@
       "precioDescuento": "14.00$",
       "descuento": "70%",
       "nuevoPrecio": "6.00$",
-      "imagen": "/menu-images/Hot-dog-02.jpg"
+      "imagen": "https://i.pinimg.com/1200x/dc/92/6a/dc926ae805e0d7eec5023d65d06befd9.jpg"
     }
   ]
 }

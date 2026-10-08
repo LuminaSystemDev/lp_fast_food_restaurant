@@ -25,7 +25,7 @@ interface Props {
   socialNetworks: Array<{ id: number; name: string; url: string }>;
   contact: Array<{ id: number; name: string; number: string }>;
   schedules: Array<{ day: string; open: string; close: string; open_period: string; close_period: string }>;
-  location: Array<{ id: number; name: string; url: string }>;
+  location: Array<{ id: number; name: string; address: string }>;
 }
 
 const { categories, labels, foods, promotions, images, socialNetworks, contact, schedules, location } = Astro.props;
@@ -931,8 +931,8 @@ const { categories, labels, foods, promotions, images, socialNetworks, contact, 
   });
 
   document.getElementById('location-btn')?.addEventListener('click', () => {
-    const locations = (initialData.location?.ubicacion ?? []) as Array<{ id: number; name: string; url: string }>;
-    const currentLocation = locations[0] || { id: 1, name: 'Google Maps', url: '' };
+    const locations = (initialData.location?.ubicacion ?? []) as Array<{ id: number; name: string; address: string }>;
+    const currentLocation = locations[0] || { id: 1, name: 'Google Maps', address: '' };
     openModal(`
       <div class="p-6">
         <div class="flex items-center justify-between mb-6">
@@ -943,16 +943,16 @@ const { categories, labels, foods, promotions, images, socialNetworks, contact, 
         </div>
         <form id="location-form" class="space-y-4">
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">URL de Google Maps</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Dirección</label>
             <input
-              type="url"
-              name="url"
-              value="${currentLocation ? currentLocation.url : ''}"
-              placeholder="https://www.google.com/maps/embed?..."
+              type="text"
+              name="address"
+              value="${currentLocation ? currentLocation.address : ''}"
+              placeholder="Av. Universidad, Maturín, Monagas, Venezuela"
               required
               class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--bg-color-btns)] text-gray-900"
             />
-            <p class="text-xs text-gray-500 mt-1">Ingresa la URL de incrustación de Google Maps</p>
+            <p class="text-xs text-gray-500 mt-1">Ingresa la dirección para el mapa de Google Maps</p>
           </div>
           <div class="flex gap-3 pt-2">
             <button type="submit" class="flex-1 py-3 rounded-xl bg-[var(--bg-color-btns)] text-white font-bold uppercase tracking-wider shadow-md hover:brightness-110 transition-all">Guardar</button>
@@ -1051,10 +1051,10 @@ const { categories, labels, foods, promotions, images, socialNetworks, contact, 
       }
     } else if (target.id === 'location-form') {
       e.preventDefault();
-      const locations = (initialData.location?.ubicacion ?? []) as Array<{ id: number; name: string; url: string }>;
+      const locations = (initialData.location?.ubicacion ?? []) as Array<{ id: number; name: string; address: string }>;
       const updatedLocations = locations.map(loc => ({
         ...loc,
-        url: (target.querySelector('input[name="url"]') as HTMLInputElement)?.value || loc.url
+        address: (target.querySelector('input[name="address"]') as HTMLInputElement)?.value || loc.address
       }));
       const res = await fetch('/api/admin/location', {
         method: 'PUT',

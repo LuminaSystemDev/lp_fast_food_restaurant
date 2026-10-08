@@ -12,10 +12,10 @@ function getDataPath() {
 
 function readData() {
   const raw = readFileSync(getDataPath(), 'utf-8');
-  return JSON.parse(raw)[ROOT_KEY] as Array<{ id: number; name: string; url: string }>;
+  return JSON.parse(raw)[ROOT_KEY] as Array<{ id: number; name: string; address: string }>;
 }
 
-function writeData(data: Array<{ id: number; name: string; url: string }>) {
+function writeData(data: Array<{ id: number; name: string; address: string }>) {
   const raw = readFileSync(getDataPath(), 'utf-8');
   const parsed = JSON.parse(raw);
   parsed[ROOT_KEY] = data;
@@ -39,7 +39,7 @@ export const GET: APIRoute = async () => {
 export const PUT: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
-    const { ubicacion } = body as { ubicacion: Array<{ id: number; url: string }> };
+    const { ubicacion } = body as { ubicacion: Array<{ id: number; address: string }> };
     if (!Array.isArray(ubicacion)) {
       return new Response(JSON.stringify({ error: 'Datos inválidos' }), {
         status: 400,
@@ -48,11 +48,11 @@ export const PUT: APIRoute = async ({ request }) => {
     }
     const data = readData();
     const updated = data.map(location => {
-      const update = ubicacion.find((u: { id: number; url: string }) => u.id === location.id);
+      const update = ubicacion.find((u: { id: number; address: string }) => u.id === location.id);
       return {
         id: location.id,
         name: location.name,
-        url: update ? String(update.url) : location.url
+        address: update ? String(update.address) : location.address
       };
     });
     writeData(updated);
