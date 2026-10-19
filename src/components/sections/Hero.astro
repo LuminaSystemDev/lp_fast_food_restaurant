@@ -1,36 +1,75 @@
 ---
 import { Image } from 'astro:assets';
 import background from '../../assets/Background.png';
-import SocialNetworks from '../SocialNetworks.astro';
 ---
 
-<section id="inicio" class="hero relative h-[100dvh] w-full overflow-hidden flex items-center">
+<section id="inicio" class="relative min-h-screen w-full overflow-hidden flex items-center">
+    <nav class="absolute top-4 left-0 right-0 z-50 w-full backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#inicio" class="flex items-center gap-3 group" aria-label="Ir al inicio">
+                    <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:scale-105">
+                        <span class="font-header text-xl sm:text-2xl text-white tracking-wider drop-shadow-lg">
+                            BIG BURGUER
+                        </span>
+                    </span>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-8" aria-label="Navegación principal">
+                    <a href="#inicio" class="text-white hover:text-white transition-colors duration-200 font-medium text-base uppercase tracking-widest">Inicio</a>
+                    <a href="#promociones" class="text-white hover:text-white transition-colors duration-200 font-medium text-base uppercase tracking-widest">Promociones</a>
+                    <a href="#menu" class="text-white hover:text-white transition-colors duration-200 font-medium text-base uppercase tracking-widest">Menú</a>
+                    <a href="#contacto" class="text-white hover:text-white transition-colors duration-200 font-medium text-base uppercase tracking-widest">Contacto</a>
+                </nav>
+
+                <button
+                    id="menu-toggle"
+                    class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-white border border-white/30 hover:bg-white/10 transition-colors"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                >
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <nav class="flex flex-col gap-3" aria-label="Navegación móvil">
+                    <a href="#inicio" class="text-white hover:text-white transition-colors duration-200 font-medium text-base uppercase tracking-widest py-2">Inicio</a>
+                    <a href="#promociones" class="text-white hover:text-white transition-colors duration-200 font-medium text-base uppercase tracking-widest py-2">Promociones</a>
+                    <a href="#menu" class="text-white hover:text-white transition-colors duration-200 font-medium text-base uppercase tracking-widest py-2">Menú</a>
+                    <a href="#contacto" class="text-white hover:text-white transition-colors duration-200 font-medium text-base uppercase tracking-widest py-2">Contacto</a>
+                </nav>
+            </div>
+        </div>
+    </nav>
     <Image
         src={background}
         alt="Hamburguesas y comida rápida Big Burguer"
         loading="eager"
         fetchpriority="high"
-        class="hero-bg-image"
+        class="absolute inset-0 block w-full h-full object-cover z-[-1]"
     />
-    <div class="absolute inset-0 bg-black/10" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-black/8" aria-hidden="true"></div>
     <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="hero-text max-w-2xl">
-            <h1 class="font-header text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[0.95] drop-shadow-[0_2px_0_rgba(0,0,0,0.95),0_4px_10px_rgba(0,0,0,0.85),0_8px_30px_rgba(0,0,0,0.75)] [text-shadow:0_0_1px_rgba(255,255,255,0.3)]">
+        <div class="max-w-2xl">
+            <h1 class="font-header text-6xl sm:text-7xl lg:text-8xl font-bold text-white leading-[0.95] drop-shadow-[0_3px_6px_rgba(0,0,0,0.7)]">
                 BIG BURGUER
             </h1>
-            <p class="mt-6 font-body text-lg sm:text-xl font-medium text-white leading-relaxed drop-shadow-[0_1px_2px_rgba(0,0,0,0.95),0_3px_8px_rgba(0,0,0,0.85),0_6px_20px_rgba(0,0,0,0.75)] [text-shadow:0_0_1px_rgba(255,255,255,0.25)]">
+            <p class="mt-6 font-bold text-xl sm:text-2xl text-white leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)]">
                 Sacia tu antojo con lo mejor del sabor urbano. Hamburguesas brutales, pizzas crujientes y las salchipapas más completas. Cocinamos para los que no se conforman con poco.
             </p>
             <div class="mt-8 flex flex-wrap gap-4">
                 <a
                     href="#menu"
-                    class="inline-flex items-center justify-center rounded-full bg-orange-500 px-8 py-3 font-bold uppercase tracking-widest text-white shadow-[0_8px_30px_rgba(255,119,40,0.5)] transition-all duration-200 hover:bg-orange-600 hover:shadow-[0_12px_40px_rgba(255,119,40,0.6)] hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2"
+                    class="inline-flex items-center justify-center rounded-full bg-orange-500 px-8 py-3 font-bold uppercase tracking-widest text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.75)] transition-all duration-200 hover:bg-orange-600 hover:shadow-[0_12px_40px_rgba(255,119,40,0.6)] hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2"
                 >
                     Ver Menú
                 </a>
                 <a
                     href="#contacto"
-                    class="inline-flex items-center justify-center rounded-full border-2 border-white/80 px-8 py-3 font-bold uppercase tracking-widest text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:border-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
+                    class="inline-flex items-center justify-center rounded-full border-2 border-white/80 px-8 py-3 font-bold uppercase tracking-widest text-white backdrop-blur-sm drop-shadow-[0_2px_4px_rgba(0,0,0,0.75)] transition-all duration-200 hover:bg-white/10 hover:border-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
                 >
                     Contacto
                 </a>
@@ -39,24 +78,14 @@ import SocialNetworks from '../SocialNetworks.astro';
     </div>
 </section>
 
-<style>
-    .hero {
-        height: 100dvh;
+<script>
+    const btn = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+        btn.addEventListener('click', () => {
+            const isOpen = !menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', String(!isOpen));
+        });
     }
-
-    .hero-bg-image {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        z-index: -1;
-    }
-
-    @media (max-width: 640px) {
-        .hero-text h1 {
-            font-size: 3.5rem;
-        }
-    }
-</style>
+</script>
