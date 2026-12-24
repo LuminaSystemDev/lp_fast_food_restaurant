@@ -36,6 +36,7 @@
 1. Clone the repository: `git clone https://github.com/LuminaSystemDev/lp_fast_food_restaurant.git`
 2. Install dependencies: `npm install`
 3. Ensure Node.js version compatibility: the project requires Node.js `>=22.12.0`
+4. Rename `.env.example` to `.env` and set the admin panel access key (`ADMIN_PASSWORD`) to your preferred value.
 
 ## ▶️ Running
 
