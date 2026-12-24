@@ -11,7 +11,7 @@
 
 | Feature | Advantage |
 | :--- | --- |
-| **Menu by Categories** | Explore burgers, hot dogs, pizzas, drinks, combos, desserts, shawarma and empanadas with clear navigation. |
+| **Menu by Categories** | Explore the various menu items—such as burgers, hot dogs, pizzas, drinks, combos, and desserts—with easy navigation. |
 | **Product Cards** | View name, price, description, image, availability and tags for each food item. |
 | **Promotions Section** | Discover special offers and discounts highlighted on the landing page. |
 | **Contact & Location** | Find restaurant details, business hours and address quickly. |
@@ -30,6 +30,21 @@
 | **Tailwind CSS** | Utility-first styling that is highly customizable without custom CSS. |
 | **One-Click Deploy** | Ready for one-click deployment on Netlify and Vercel. |
 | **Type Safety** | TypeScript type definitions (`src/types/`) to catch errors early and improve the developer experience. |
+
+## 📦 Installation
+
+1. Clone the repository: `git clone https://github.com/LuminaSystemDev/lp_fast_food_restaurant.git`
+2. Install dependencies: `npm install`
+3. Ensure Node.js version compatibility: the project requires Node.js `>=22.12.0`
+
+## ▶️ Running
+
+| Command | Action |
+| :--- | --- |
+| `npm install` | Installs all dependencies listed in `package.json` |
+| `npm run dev` | Starts the local development server at `localhost:4321` |
+| `npm run build` | Builds the production site to `./dist/` |
+| `npm run preview` | Previews the production build locally before deploying |
 
 ## 🚀 Project Structure
 
