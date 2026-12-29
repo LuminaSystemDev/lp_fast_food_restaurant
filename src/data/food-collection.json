@@ -70,6 +70,17 @@
         "Nuevo 💥"
       ],
       "disponibilidad": "Disponible"
+    },
+    {
+      "nombre": "Empanada especial",
+      "categoria": "Empanadas",
+      "precio": "5$",
+      "descripcion": "Enpanada crujinte y deliciosa",
+      "imagen": "https://i.pinimg.com/1200x/de/fc/2f/defc2fd426161a1cf9067163bcd75cab.jpg",
+      "etiquetas": [
+        "Nuevo 💥"
+      ],
+      "disponibilidad": "Agotado"
     }
   ]
 }
